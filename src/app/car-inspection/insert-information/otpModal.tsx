@@ -13,6 +13,7 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
       const [timer, setTimer] = useState(remainingSeconds ? remainingSeconds : 120);
       const [isResending, setIsResending] = useState(false);
       const [isVerifying, setIsVerifying] = useState(false);
+      const [otpError, setOtpError] = useState("");
       const [phoneNumber, setPhoneNumber] = useState("");
        const router = useRouter();
 
@@ -75,11 +76,12 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
       const resendOtp = () => {
         const phoneNumber = localStorage.getItem("phoneNumber");
         if (!phoneNumber) {
-          console.error("Phone number not found");
+          setOtpError("شماره موبایل پیدا نشد. برگردید و شماره را دوباره وارد کنید.");
           return;
         }
 
         setIsResending(true);
+        setOtpError("");
         instance.post(ApiHelper.get("CheckPhoneNumber"), {
           phoneNumber: phoneNumber
         }).then((res: any) => {
@@ -89,14 +91,15 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
           // Reset timer
           setTimer(remainingSeconds ? remainingSeconds : 120);
           setIsResending(false);
-        }).catch((err: any) => {
-          console.error("Error resending OTP:", err);
+        }).catch(() => {
           setIsResending(false);
+          setOtpError("ارسال مجدد انجام نشد. چند ثانیه بعد دوباره تلاش کنید.");
         });
       };
 
       const verifyOtp = (e:any) => {
         setIsVerifying(true);
+        setOtpError("");
         instance.post(ApiHelper.get("UserVerify"),{
             userId:localStorage.getItem("userId"),
             otpCode:e
@@ -121,10 +124,11 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
               }
       } else {
         setIsVerifying(false);
+        setOtpError("کد درست نیست. دوباره وارد کنید یا ارسال مجدد را بزنید.");
       }
-        }).catch((err:any) => {
-          console.log(err);
+        }).catch(() => {
           setIsVerifying(false);
+          setOtpError("کد تایید نشد. دوباره وارد کنید یا ارسال مجدد را بزنید.");
         })
     }
     return (
@@ -140,7 +144,7 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
           <DialogHeader>
             <DialogTitle className="text-base text-[#101117] font-medium text-center">کد تایید را وارد کنید</DialogTitle>
             <DialogDescription className="text-sm text-[#101117] font-light text-center py-4">
-              کد تایید برای شماره {phoneNumber || "..."} ارسال گردید
+              کد برای {phoneNumber || "..."} ارسال شد. فقط برای هماهنگی کارشناس است.
             </DialogDescription>          </DialogHeader>
           <div className="grid gap-4">
            
@@ -162,8 +166,11 @@ export default function OtpMoldal({openModal,setOpnModal,remainingSeconds}:any) 
     </InputOTP>
             </div>
 
+            {otpError ? (
+              <p className="text-center text-sm font-medium text-[#B91C1C]" role="alert">{otpError}</p>
+            ) : null}
             {timer > 0 ? (
-              <span className="text-xs font-extralight text-[#55565A] text-center"> {formatTime(timer)}مانده تا دریافت مجدد کد</span>
+              <span className="text-xs font-medium text-[#55565A] text-center">کد ارسال شد. ارسال مجدد تا {formatTime(timer)}</span>
             ) : (
               <Button 
                 onClick={resendOtp}

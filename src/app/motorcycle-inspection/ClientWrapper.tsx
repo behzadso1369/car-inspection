@@ -131,13 +131,13 @@ export default function ClientWrapper({
       <div className="px-4 w-full lg:w-2/5 lg:mx-24 lg:py-10">
         <div className="bg-white shadow-[8px_4px_24px_0px_#EAEAEA40] border border-[#DCDCDC] px-4 py-6 rounded-3xl my-6">
           <h1 className="text-black text-lg my-2 font-bold leading-8 lg:text-xl">
-            کارشناسی موتورسیکلت؛ مراحل، هزینه و چک‌لیست
+            کارشناسی موتور سیکلت با تست رانندگی
           </h1>
           <h2 className="text-black text-base my-2 font-medium">
             ثبت درخواست کارشناسی موتور
           </h2>
           <p className="text-[#55565A] font-light text-sm leading-7 lg:text-base">
-            جهت شروع فرآیند کارشناسی، مدل موتورسیکلت را انتخاب کنید.
+            بررسی فنی، شاسی و سرستون، و قیمت‌گذاری موتور. برای شروع، مدل موتور را انتخاب کنید.
           </p>
           {/* <h1 className="text-black text-lg my-2 font-bold leading-8 lg:text-xl">
             کارشناسی موتور در محل
@@ -212,7 +212,7 @@ export default function ClientWrapper({
         <div className="pointer-events-none absolute left-1/2 lg:left-0 -top-8 lg:-top-[86%] -translate-y-[44%] lg:-translate-y-[26%] -translate-x-1/2 lg:translate-x-0 -rotate-y-180 z-20 max-lg:w-full max-lg:max-w-[430px]">
           <div className="w-[min(100vw-1rem,430px)] lg:w-[739px] relative aspect-[2.09] max-lg:aspect-[1.85] mx-auto lg:mx-0">
             <Image
-              alt="موتورسیکلت کاوازاکی — کارشناسی در محل"
+              alt="موتورسیکلت کاوازاکی — کارشناسی در مرکز"
               src="/images/motorcycle-inspection/kawasaki-ninja-hero.webp"
               fill
               sizes="(max-width: 1024px) 430px, 739px"
@@ -224,29 +224,29 @@ export default function ClientWrapper({
         </div>
         <div className="mt-24 lg:mt-14 px-4 lg:px-24 text-white w-full lg:w-1/2">
           <p className="text-lg font-medium">
-            کارشناسی موتورسیکلت در محل با کارماچک
+            کارشناسی در مرکز زیر نور مناسب با بهترین کارشناس‌ها
           </p>
           <p className="text-base leading-8">
-            کارشناس ما به آدرس شما در تهران و شرق تهران اعزام می‌شود و بدون نیاز
-            به جابه‌جایی موتور، موارد زیر را بررسی می‌کند:
+            موتور را به مرکز کارماچک بیاورید تا زیر نور مناسب این موارد بررسی
+            شود:
           </p>
         </div>
         <div className="grid grid-cols-3 gap-3 w-full lg:w-1/2 px-4 lg:px-24 text-white">
           <p className="flex">
             <Tick01Icon size={24} />
-            <span>فنی و موتور</span>
+            <span>تست رانندگی</span>
           </p>
           <p className="flex">
             <Tick01Icon size={24} />
-            <span>رنگ و بدنه</span>
+            <span>بررسی فنی</span>
           </p>
           <p className="flex">
             <Tick01Icon size={24} />
-            <span>شاسی و فریم</span>
+            <span>شاسی و سرستون</span>
           </p>
           <p className="flex">
             <Tick01Icon size={24} />
-            <span>سیستم برق</span>
+            <span>قیمت‌گذاری موتور</span>
           </p>
           <p className="flex">
             <Tick01Icon size={24} />
@@ -261,28 +261,28 @@ export default function ClientWrapper({
 
       <div className="px-4 py-16 font-medium">
         <p className="font-bold w-full text-center text-lg">
-          اعزام کارشناس به محل شما
+          کارشناسی در مرکز زیر نور مناسب با بهترین کارشناس‌ها
         </p>
         <div className="mx-auto mt-4 grid w-full max-w-6xl gap-4 md:grid-cols-3">
           <div className="rounded-3xl border border-[#DCDCDC] px-4 py-5 shadow-[8px_4px_24px_0px_#EAEAEA40]">
             <h3 className="text-sm font-semibold text-[#101117]">
-              کارشناسی موتورسیکلت در محل تهران و شرق تهران
+              زیر نور مناسب
             </h3>
             <p className="text-sm font-light leading-7 text-[#55565A]">
-              کارشناس کارماچک در زمان مقرر به آدرس شما می‌آید و گزارش کامل
-              کارشناسی را در اختیارتان قرار می‌دهد.
+              کارشناسی در مرکز کارماچک و زیر نور مناسب انجام می‌شود تا رنگ،
+              شاسی و سرستون روشن‌تر دیده شود.
             </p>
           </div>
           <div className="rounded-3xl border border-[#DCDCDC] px-4 py-5 shadow-[8px_4px_24px_0px_#EAEAEA40]">
             <h3 className="text-sm font-semibold text-[#101117]">
-              کارشناسی در محل شما
+              بهترین کارشناس‌ها
             </h3>
             <p className="my-1 text-base font-light text-[#55565A]">
-              تهران و شرق تهران
+              مرکز شرق تهران
             </p>
             <p className="text-sm font-light leading-7 text-[#55565A]">
-              پس از رزرو آنلاین، کارشناس به آدرسی که موتور در آن قرار دارد اعزام
-              می‌شود و بدون جابه‌جایی موتور، بررسی کامل انجام می‌شود.
+              پس از رزرو آنلاین، موتور را به مرکز می‌آورید و کارشناس‌های کارماچک
+              بررسی را انجام می‌دهند.
             </p>
           </div>
           <div className="rounded-3xl border border-[#DCDCDC] px-4 py-5 shadow-[8px_4px_24px_0px_#EAEAEA40]">
@@ -293,8 +293,8 @@ export default function ClientWrapper({
               شرق تهران
             </p>
             <p className="text-sm font-light leading-7 text-[#55565A]">
-              در صورت تمایل می‌توانید موتور را به مرکز کارشناسی کارماچک در شرق
-              تهران بیاورید و کارشناسی را در محل مرکز انجام دهید.
+              موتور را به مرکز کارشناسی کارماچک در شرق تهران بیاورید. بررسی زیر
+              نور مناسب و با کارشناس‌های مرکز انجام می‌شود.
             </p>
           </div>
         </div>
@@ -373,8 +373,8 @@ export default function ClientWrapper({
 
       {inspectionFaqs.length > 0 && (
         <FaqPreviewSection
-          title="سؤالات متداول کارشناسی موتورسیکلت"
-          subtitle="پاسخ سوالات رایج درباره کارشناسی موتورسیکلت در محل و خرید موتور دست دوم"
+          title="سؤالات متداول کارشناسی موتور سیکلت"
+          subtitle="پاسخ سوالات رایج درباره کارشناسی موتور، تست رانندگی و قیمت‌گذاری"
           items={inspectionFaqs}
           limit={6}
           showViewAll={inspectionFaqs.length > 6}

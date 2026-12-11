@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 export type CheckoutPaymentMethod = "online" | "digipay";
@@ -12,6 +13,7 @@ type Props = {
   walletBalance?: number | null;
   onlineHint?: string;
   digipayHint?: string;
+  legendAside?: ReactNode;
 };
 
 export function PaymentMethodSelector({
@@ -21,13 +23,15 @@ export function PaymentMethodSelector({
   walletBalance,
   onlineHint,
   digipayHint,
+  legendAside,
 }: Props) {
   const showWalletBalance = walletBalance != null;
 
   return (
     <fieldset className="space-y-2" disabled={disabled}>
-      <legend className="mb-3 block w-full text-right text-sm font-semibold text-[#101117]">
-        روش پرداخت
+      <legend className="mb-3 flex w-full items-center justify-between gap-3 text-right">
+        <span className="shrink-0 text-sm font-semibold text-[#101117]">روش پرداخت</span>
+        {legendAside}
       </legend>
 
       <label

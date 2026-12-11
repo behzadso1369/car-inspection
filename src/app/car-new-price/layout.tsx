@@ -7,18 +7,19 @@ export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const today = jalaliDayMonth();
-  const title = `قیمت خودرو صفر امروز ${today}`;
-  const description = `لیست قیمت خودرو صفر امروز ${today}؛ نام مدل، سال تولید و قیمت به‌روز کارخانه و بازار. رزرو کارشناسی همان خودرو در یک کلیک.`;
+  const title = "قیمت روز خودرو صفر | لیست قیمت ماشین صفر امروز";
+  const description = `قیمت خودرو صفر و لیست قیمت ماشین صفر امروز ${today}. قیمت روز صفر کیلومتر داخلی، مونتاژی و وارداتی با تیپ و سال ساخت.`;
 
   return {
     title,
     description,
     keywords: [
-      "قیمت روز خودرو صفر",
       "قیمت خودرو صفر",
-      "قیمت ماشین",
-      "قیمت کارخانه",
-      "قیمت بازار خودرو",
+      "لیست قیمت خودرو صفر",
+      "قیمت ماشین صفر",
+      "قیمت صفر خودرو",
+      "قیمت روز خودرو صفر",
+      "قیمت صفر کیلومتر",
       "کارماچک",
     ],
     alternates: { canonical: PAGE_URL },
@@ -26,6 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | کارماچک`,
       description,
       url: PAGE_URL,
+      type: "website",
+      locale: "fa_IR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | کارماچک`,
+      description,
     },
   };
 }

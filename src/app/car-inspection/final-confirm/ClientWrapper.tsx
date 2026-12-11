@@ -30,6 +30,7 @@ import {
 import { WalletCheckoutBlock } from "./WalletCheckoutBlock";
 import { WalletIcon } from "@/components/WalletIcon";
 import { FESTIVAL_DISCOUNT } from "@/app/car-inspection/lib/pricing";
+import { COMPANY } from "@/lib/seo";
 
 function formatAmountFa(amount: number | null | undefined) {
   return Number(amount ?? 0).toLocaleString("fa-IR");
@@ -271,6 +272,14 @@ export default function ClientWrapper() {
             }
             onlineHint="استفاده از کیف پول کارماچک"
             digipayHint="4 قسط با دیجی پی"
+            legendAside={
+              <a
+                href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}
+                className="text-xs font-bold leading-5 text-[#416CEA]"
+              >
+                اگر مشکلی دارید با ما تماس بگیرید
+              </a>
+            }
           />
         </div>
       ) : null}

@@ -1,31 +1,13 @@
 "use client";
 
-import { Check, Sparkles, X } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { RadioGroupItem } from "@/components/ui/radio-group";
 import { DiscountPriceDisplay } from "../components/DiscountPriceDisplay";
+import { FunnelTrustChips } from "../components/FunnelUx";
 import { getInspectionPrices } from "../lib/pricing";
 
 export { FESTIVAL_DISCOUNT, getInspectionPrices } from "../lib/pricing";
-
-function FeatureStatusIcon({ isIncluded }: { isIncluded: boolean }) {
-  return (
-    <span
-      className={`flex size-[18px] shrink-0 items-center justify-center rounded-full ${
-        isIncluded
-          ? "bg-gradient-to-br from-[#5B7FFF] to-[#416CEA] shadow-[0_2px_8px_rgba(65,108,234,0.35)] ring-2 ring-white"
-          : "border border-[#FECACA] bg-[#FEF2F2] ring-2 ring-white"
-      }`}
-      aria-hidden
-    >
-      {isIncluded ? (
-        <Check className="size-2.5 text-white" strokeWidth={3.5} />
-      ) : (
-        <X className="size-2.5 text-[#F87171]" strokeWidth={3} />
-      )}
-    </span>
-  );
-}
 
 function FeaturePill({
   name,
@@ -36,13 +18,20 @@ function FeaturePill({
 }) {
   return (
     <span
-      className={`flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-2.5 text-[11px] leading-tight ${
+      className={`flex items-center justify-center gap-1 rounded-full border px-1.5 py-1 text-[10px] leading-4 ${
         isIncluded
           ? "border-[#DDE6FF] bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FD] font-bold text-[#101117] shadow-[0_2px_8px_rgba(65,108,234,0.06)]"
           : "border-[#FECACA] bg-[#F9FAFB] font-normal text-[#9CA3AF]"
       }`}
     >
-      <FeatureStatusIcon isIncluded={isIncluded} />
+      {isIncluded ? null : (
+        <span
+          className="flex size-[18px] shrink-0 items-center justify-center rounded-full border border-[#FECACA] bg-[#FEF2F2] ring-2 ring-white"
+          aria-hidden
+        >
+          <X className="size-2.5 text-[#F87171]" strokeWidth={3} />
+        </span>
+      )}
       <span className="text-center">{name}</span>
     </span>
   );
@@ -67,7 +56,7 @@ function RecommendedBadge() {
       <div className="relative flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-[#3456bb] via-[#416CEA] to-[#5B7FFF] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-[0_8px_20px_rgba(65,108,234,0.42)] ring-2 ring-white">
         <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,transparent_35%,rgba(255,255,255,0.28)_50%,transparent_65%)]" />
         <Sparkles className="relative size-3.5 shrink-0 text-[#EAF0FF]" strokeWidth={2.5} />
-        <span className="relative whitespace-nowrap">پیشنهاد کارماچک</span>
+        <span className="relative whitespace-nowrap">مناسب خریدار</span>
       </div>
     </div>
   );
@@ -99,9 +88,13 @@ export default function InspectionMethodCard({
       Number(includedFeatureKeys.has(firstKey))
     );
   });
+  const packageName = String(data.InspectionTypeName || "");
+  const valueLine = packageName.includes("اقتصاد")
+    ? "بررسی سبک‌تر؛ وقتی بودجه محدود است"
+    : "فنی + دیاگ اضافه؛ مناسب خرید مطمئن";
 
   return (
-    <div className="relative mt-5 overflow-visible">
+    <div className={`relative overflow-visible ${isFirst ? "mt-6" : "mt-1.5"}`}>
       {/* <DiscountRibbon /> */}
       {isFirst && <RecommendedBadge />}
 
@@ -114,33 +107,46 @@ export default function InspectionMethodCard({
         } ${isFirst ? "ring-1 ring-[#416CEA]/10" : ""}`}
         dir="rtl"
       >
-        <div className="border-b border-[#E8ECF4] bg-white px-4 pb-4 pt-5">
-          <div className="mb-4 mt-1 flex items-center gap-3 text-[#101117]">
+        <div className={`border-b border-[#E8ECF4] bg-white px-3 pb-2 ${isFirst ? "pt-6" : "pt-3"}`}>
+          <div className="mb-1.5 flex items-center gap-2 text-[#101117]">
             <RadioGroupItem value={String(data.Id)} id={String(data.Id)} />
-            <Label className="!text-lg mt-1 font-bold" htmlFor={String(data.Id)}>
+            <Label className="!text-base font-bold" htmlFor={String(data.Id)}>
               {data.InspectionTypeName}
             </Label>
+            {isSelected ? (
+              <span className="mr-auto rounded-full bg-[#416CEA] px-2 py-0.5 text-[11px] font-bold text-white">
+                انتخاب شد
+              </span>
+            ) : null}
           </div>
+          <p className="mb-2 text-[11px] font-medium leading-5 text-[#3456bb]">{valueLine}</p>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-1.5">
             {sortedFeatures.map((item: any) => {
               const featureKey =
                 item.Id != null ? `id:${item.Id}` : `name:${item.Name}`;
 
               return (
-                <FeaturePill
-                  key={featureKey}
-                  name={item.Name}
-                  isIncluded={includedFeatureKeys.has(featureKey)}
-                />
+                <div key={featureKey} className="pointer-events-none">
+                  <FeaturePill
+                    name={item.Name}
+                    isIncluded={includedFeatureKeys.has(featureKey)}
+                  />
+                </div>
               );
             })}
           </div>
         </div>
 
+        <FunnelTrustChips
+          compact
+          className="px-3 pt-2"
+          chips={["قیمت گذاری بسیار دقیق خودرو", "گزارش کامل", "پرداخت قسطی با دیجی پی"]}
+        />
         <DiscountPriceDisplay
           {...getInspectionPrices(data)}
           variant="card"
+          priceTitle=""
         />
       </div>
     </div>

@@ -503,10 +503,10 @@ export default function CarPriceForm({ embedded = false }: CarPriceFormProps) {
       {!embedded && (
         <div className="px-3 pt-3 lg:hidden">
           <h1 className="text-base font-black leading-7 text-gradient">
-            محاسبه قیمت خودرو کارکرده و قیمت‌گذاری آنلاین
+            تخمین قیمت خودرو کارکرده؛ قیمت روز، رنگ و شاسی
           </h1>
           <p className="mt-1 text-xs leading-5 text-[#6B6C70]">
-            اول خودرو را جستجو کن، بعد مشخصات را مرحله‌به‌مرحله وارد کن.
+            رایگان و بدون ثبت‌نام. قیمت روز مدل‌های موجود و توقف‌تولید، با وضعیت رنگ و شاسی.
           </p>
         </div>
       )}
@@ -546,10 +546,10 @@ export default function CarPriceForm({ embedded = false }: CarPriceFormProps) {
             </div>
             <Badge className="car-price-badge text-xs">کارشناسی هوشمند خودرو</Badge>
             <h1 className="mt-3 text-3xl font-black leading-[2.75rem] text-gradient">
-              محاسبه قیمت خودرو کارکرده و قیمت‌گذاری آنلاین
+              تخمین قیمت خودرو کارکرده؛ قیمت روز، رنگ و شاسی
             </h1>
             <p className="mt-2 text-sm leading-7 text-[#6B6C70]">
-              اول خودرو را جستجو کن، بعد مشخصات را مرحله‌به‌مرحله وارد کن.
+              رایگان و بدون ثبت‌نام. قیمت روز مدل‌های موجود و توقف‌تولید، با وضعیت رنگ و شاسی.
             </p>
           </header>
         )}

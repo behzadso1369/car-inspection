@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { StoredInspectionPriceDisplay } from "../components/DiscountPriceDisplay";
 import { toast } from "sonner";
 import { FlowStepFooter } from "@/components/flow/FlowStepFooter";
+import { FunnelSupportLinks } from "../components/FunnelUx";
 import { readStoredAddressId } from "@/helper/create-user-address";
 
 /** Id=1 در API: «اعزام کارشناس به محل انتخابی شما» — کارشناسی در محل */
@@ -32,6 +33,7 @@ export default function ClientWrapper() {
   const [loading, setLoading] = useState(false);
   const [defaultTab, setDefaultTab] = useState<string>("");
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
+  const [carName, setCarName] = useState("");
   const router = useRouter();
 
   const isOnSite = isOnSiteTab(defaultTab);
@@ -80,8 +82,15 @@ export default function ClientWrapper() {
     instance.get(ApiHelper.get("GetCarInspectionLocationData")).then((res: any) => {
       const list = res?.CarInspectionLocationPage ?? [];
       setLocations(list);
-      if (list.length > 0) setDefaultTab(String(list[0].Id));
+      if (list.length > 0) {
+        const onSite = list.find((item: LocationType) => isOnSiteTab(item.Id));
+        setDefaultTab(String((onSite ?? list[0]).Id));
+      }
     });
+  }, []);
+
+  useEffect(() => {
+    setCarName(localStorage.getItem("CarGroupName") || "");
   }, []);
 
   useEffect(() => {
@@ -96,25 +105,24 @@ export default function ClientWrapper() {
   return (
     <div className="bg-white font-IranSans lg:px-4 lg:py-4 overflow-x-hidden max-w-full pb-[calc(7rem+var(--keyboard-inset,0px))] lg:pb-0">
       <div className="px-4">
-        <div className="bg-white px-4 py-6 rounded-3xl my-6">
+        <div className="my-2 rounded-3xl bg-white px-4 py-2">
           <div className="flex items-center">
-            <div className="aspect-[2] relative w-16 h-8 ml-4">
+            <div className="relative ml-3 aspect-[2] h-8 w-16">
               <Image src="/step4.png" alt="step4.png" fill sizes="64px" quality={70} className="object-fill" />
             </div>
             <div>
-              <h3 className="text-base text-black my-2 font-medium">مرحله چهارم: محل کارشناسی</h3>
-              <h4 className="text-[#55565A] font-light text-sm">بعدی: انتخاب زمان کارشناسی</h4>
+              <h3 className="text-base font-medium text-black">۴. محل کارشناسی</h3>
+              <h4 className="text-sm font-light text-[#55565A]">پیش‌فرض: کارشناس به محل شما می‌آید</h4>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex px-4">
+      <div className="flex items-center px-4">
         <Image src="/sample-car.png" width={74} height={74} alt="کارشناسی خودرو" />
-        <div className="flex flex-col text-base text-[#101117] mx-4">
-          <span className="font-medium">
-            خودرو سواری {typeof window !== "undefined" && localStorage.getItem("CarGroupName")}
-          </span>
+        <div className="mx-4 flex min-w-0 flex-1 items-center justify-between gap-3">
+          <span className="text-base font-medium text-[#101117]">خودرو سواری</span>
+          <span className="truncate text-lg font-bold text-[#416CEA]">{carName}</span>
         </div>
       </div>
 
@@ -122,17 +130,22 @@ export default function ClientWrapper() {
         <Tabs
           value={defaultTab}
           onValueChange={setDefaultTab}
-          className="w-full bg-white py-6 font-IranSans px-2 lg:px-4"
+          className="w-full bg-white px-2 py-2 font-IranSans lg:px-4"
           dir="rtl"
         >
-          <TabsList className="px-2 w-full overflow-x-auto scrollbar-hide flex-nowrap">
+          <TabsList className="!h-auto w-full items-stretch gap-1 bg-transparent p-0">
             {locations.map((item) => (
               <TabsTrigger
                 key={item.Id}
-                className="text-[#404040] !px-0 !mx-0 data-[state=active]:!border-b data-[state=active]:border-b-[#416CEA] flex-shrink-0"
+                className="!mx-0 !h-auto flex-1 flex-col whitespace-normal rounded-none !px-2 py-2 text-[#404040] data-[state=active]:!border-b data-[state=active]:border-b-[#416CEA] data-[state=active]:shadow-none"
                 value={String(item.Id)}
               >
-                {item.Name}
+                <span className="text-sm font-bold leading-5">{item.Name}</span>
+                <span className="mt-1 text-[11px] font-normal leading-5 text-[#55565A]">
+                  {isOnSiteTab(item.Id)
+                    ? "اعزام کارشناس نهایتا تا یک ساعت به محل یا مکان دقیق شما"
+                    : "اگر نزدیک نمایندگی هستید یا تمایل دارید ماشین را به مرکز ببرید"}
+                </span>
               </TabsTrigger>
             ))}
           </TabsList>
@@ -151,6 +164,12 @@ export default function ClientWrapper() {
             </TabsContent>
           ))}
         </Tabs>
+      </div>
+      <div className="px-4">
+        <FunnelSupportLinks
+          context="انتخاب محل کارشناسی"
+          prompt="اگر منطقه پوشش ندارد، با پشتیبانی هماهنگ کنیم"
+        />
       </div>
 
       <FlowStepFooter className="justify-between">

@@ -22,13 +22,13 @@ import ClientWrapper from "./ClientWrapper";
 const MOTORCYCLE_INSPECTION_PATH = "/motorcycle-inspection";
 const MOTORCYCLE_INSPECTION_CANONICAL = getCanonicalUrl(MOTORCYCLE_INSPECTION_PATH);
 const MOTORCYCLE_INSPECTION_TITLE =
-  "کارشناسی موتورسیکلت؛ مراحل، هزینه و چک‌لیست قبل از خرید موتور دست دوم";
+  "کارشناسی موتور سیکلت | تست رانندگی، شاسی و فنی | کارماچک";
 const MOTORCYCLE_INSPECTION_DESCRIPTION =
-  "کارشناسی موتورسیکلت در محل شامل چه مواردی است؟ راهنمای بررسی شاسی، موتور، ترمز، گیربکس و مدارک، هزینه کارشناسی و نکات خرید موتور دست دوم را بخوانید.";
+  "کارشناسی در مرکز زیر نور مناسب با بهترین کارشناس‌ها. تست رانندگی، بررسی فنی، شاسی و سرستون، و قیمت‌گذاری موتور پیش از خرید.";
 
 const MOTORCYCLE_INSPECTION_PAGE_FAQS: FaqItem[] = [
   {
-    Question: "کارشناسی موتورسیکلت در محل شامل چه مواردی است؟",
+    Question: "کارشناسی موتور سیکلت شامل چه مواردی است؟",
     Answer:
       "بسته به خدمت انتخابی، بررسی مشخصات و مدارک، شاسی و بدنه، انجین، انتقال قدرت، ترمز، تعلیق، چرخ‌ها و برق را پوشش می‌دهد. دیاگ و تست حرکت به سازگاری ابزار، شرایط وسیله و توافق خدمت بستگی دارند.",
   },
@@ -91,8 +91,8 @@ function generateServiceSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "کارشناسی موتورسیکلت در محل",
-    serviceType: "کارشناسی موتورسیکلت در محل",
+    name: "کارشناسی موتور سیکلت",
+    serviceType: "کارشناسی موتور سیکلت با تست رانندگی، بررسی فنی، شاسی و سرستون و قیمت‌گذاری",
     description: MOTORCYCLE_INSPECTION_DESCRIPTION,
     url: MOTORCYCLE_INSPECTION_CANONICAL,
     provider: {
@@ -124,9 +124,9 @@ function generateHowToSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "مراحل کارشناسی موتورسیکلت در محل",
+    name: "مراحل کارشناسی موتور سیکلت",
     description:
-      "فرآیند کارشناسی موتورسیکلت در محل؛ از اعلام مشخصات و توافق دامنه خدمت تا بازدید، ارزیابی و تحویل گزارش.",
+      "فرآیند کارشناسی موتور سیکلت در مرکز؛ از اعلام مشخصات و توافق دامنه خدمت تا بازدید، ارزیابی و تحویل گزارش.",
     totalTime: "PT1H",
     step: INSPECTION_STEPS.map((s, index) => ({
       "@type": "HowToStep",
@@ -143,11 +143,11 @@ function generateWebPageSchema() {
     "@type": "WebPage",
     "@id": `${MOTORCYCLE_INSPECTION_CANONICAL}#webpage`,
     url: MOTORCYCLE_INSPECTION_CANONICAL,
-    name: `${MOTORCYCLE_INSPECTION_TITLE} | کارماچک`,
+    name: MOTORCYCLE_INSPECTION_TITLE,
     description: MOTORCYCLE_INSPECTION_DESCRIPTION,
     inLanguage: "fa-IR",
     isPartOf: { "@id": `${BASE_URL}/#website` },
-    about: { "@type": "Thing", name: "کارشناسی موتورسیکلت در محل" },
+    about: { "@type": "Thing", name: "کارشناسی موتور سیکلت" },
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2"],
@@ -160,23 +160,25 @@ export const revalidate = 600; // 10 minutes
 
 // SEO Metadata
 export const metadata: Metadata = {
-  title: `${MOTORCYCLE_INSPECTION_TITLE} | کارماچک`,
+  title: { absolute: MOTORCYCLE_INSPECTION_TITLE },
   description: MOTORCYCLE_INSPECTION_DESCRIPTION,
   keywords: [
+    "کارشناسی موتور سیکلت",
+    "کارشناسی موتور",
+    "کارشناس موتور",
     "کارشناسی موتورسیکلت",
-    "کارشناسی موتورسیکلت در محل",
-    "خرید موتور دست دوم",
-    "چک‌لیست کارشناسی موتور",
-    "هزینه کارشناسی موتورسیکلت",
-    "کارشناسی شاسی موتور",
-    "کارشناسی رنگ موتورسیکلت",
+    "تست رانندگی موتور",
+    "قیمت گذاری موتور",
+    "بررسی شاسی و سرستون",
+    "کارشناسی فنی موتور",
+    "هزینه کارشناسی موتور سیکلت",
     "کارماچک",
   ],
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_SITE_URL || "https://carmacheck.com"}/motorcycle-inspection`,
   },
   openGraph: {
-    title: `${MOTORCYCLE_INSPECTION_TITLE} | کارماچک`,
+    title: MOTORCYCLE_INSPECTION_TITLE,
     description: MOTORCYCLE_INSPECTION_DESCRIPTION,
     url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://carmacheck.com"}/motorcycle-inspection`,
     siteName: "کارماچک",
@@ -185,7 +187,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${MOTORCYCLE_INSPECTION_TITLE} | کارماچک`,
+    title: MOTORCYCLE_INSPECTION_TITLE,
     description: MOTORCYCLE_INSPECTION_DESCRIPTION,
   },
   robots: {
@@ -222,7 +224,7 @@ export default async function MotorcycleInspectionFlow({
     generateHowToSchema(),
     generateBreadcrumbSchema([
       { name: "خانه", path: "/" },
-      { name: "کارشناسی موتورسیکلت در محل", path: MOTORCYCLE_INSPECTION_PATH },
+      { name: "کارشناسی موتور سیکلت", path: MOTORCYCLE_INSPECTION_PATH },
     ]),
   ];
 

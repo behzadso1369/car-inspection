@@ -29,14 +29,12 @@ const API_BASE_URL = API_ORIGIN;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://carmacheck.com";
 
 /**
- * پارامتر روت یک slug است (مثل khodro-moshkel-dar-bad-az-kharid).
- * برای سازگاری با لینک‌های قدیمی، اگر مقدار کاملاً عددی باشد همان را به‌عنوان id برمی‌گردانیم.
- * در غیر این صورت از لیست بلاگ‌ها، آیتمی که canonical آن به همین slug ختم می‌شود را پیدا می‌کنیم.
+ * پارامتر روت slug یا id عددی است.
+ * جزئیات را فقط با id عددی می‌گیریم: GET با slug از داخل Node (fetch) روی API اغلب 400 می‌دهد
+ * در حالی که همان slug با id عددی یا از لیست (POST) درست کار می‌کند.
  */
-async function resolvePostId(param: string): Promise<string | null> {
-  const decoded = decodeURIComponent(param);
-  if (/^\d+$/.test(decoded)) return decoded;
-
+async function resolvePostIdFromList(slug: string): Promise<string | null> {
+  const decoded = decodeURIComponent(slug);
   const data = await serverFetch<{ SearchItems?: any[] }>(
     ApiHelper.get("SiteBlogSearchWithTerms"),
     {
@@ -57,13 +55,19 @@ async function resolvePostId(param: string): Promise<string | null> {
 }
 
 const getPost = cache(async (param: string) => {
-  const id = await resolvePostId(param);
-  if (!id) return null;
-  const endpoint = `${ApiHelper.get("GetBlogDetail")}?id=${id}`;
+  const decoded = decodeURIComponent(param);
+  const idForApi = /^\d+$/.test(decoded)
+    ? decoded
+    : await resolvePostIdFromList(decoded);
+
+  if (!idForApi) return null;
+
+  const endpoint = `${ApiHelper.get("GetBlogDetail")}?id=${encodeURIComponent(idForApi)}`;
   const data = await serverFetch<{ PostDetails?: any[] }>(endpoint, NO_STORE);
   const post = data?.PostDetails?.[0] ?? null;
+  if (!post) return null;
 
-  return post ? { ...post, __resolvedId: id } : null;
+  return { ...post, __resolvedId: idForApi };
 });
 
 function excludeCurrentPost(posts: RelatedPost[], postId: string) {

@@ -31,14 +31,14 @@ export function InspectionIntroSection() {
   return (
     <section dir="rtl" className="px-4 py-10 lg:py-12">
       <div className="mx-auto max-w-4xl rounded-[2rem] border border-[#3456bb]/15 bg-gradient-to-b from-[#F8FAFF] to-white p-6 shadow-[0_8px_32px_rgba(53,99,233,0.08)] md:p-8">
-        <p className="text-xl font-black text-[#101117] md:text-2xl">
-          کارشناسی موتورسیکلت در محل
-        </p>
+        <h2 className="text-xl font-black text-[#101117] md:text-2xl">
+          کارشناسی در مرکز زیر نور مناسب با بهترین کارشناس‌ها
+        </h2>
         <p className="mt-4 text-sm leading-8 text-[#55565A] md:text-base">
-          کارشناسی موتورسیکلت یعنی بررسی مدارک، شاسی، موتور، انتقال قدرت،
-          ترمز، تعلیق، چرخ‌ها و برق پیش از معامله. کارشناس کارماچک در زمان و
-          آدرس توافق‌شده حاضر می‌شود؛ برخی بررسی‌ها به تجهیزات تعمیرگاهی یا
-          بازکردن قطعات نیاز دارند و در گزارش شفاف می‌شوند.
+          کارشناسی موتور سیکلت در مرکز کارماچک انجام می‌شود؛ زیر نور مناسب و با
+          بهترین کارشناس‌ها. بررسی شامل تست رانندگی، فنی، شاسی و سرستون، و
+          قیمت‌گذاری موتور است تا پیش از خرید یا فروش، وضعیت و ارزش موتور
+          روشن‌تر شود.
         </p>
       </div>
     </section>

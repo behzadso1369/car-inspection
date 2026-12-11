@@ -13,6 +13,7 @@ import Image from "next/image";
 import { CalendarRemove01Icon } from "hugeicons-react";
 import { FlowStepFooter } from "@/components/flow/FlowStepFooter";
 import { StoredInspectionPriceDisplay } from "../components/DiscountPriceDisplay";
+import { FunnelSupportLinks } from "../components/FunnelUx";
 
 type InspectionHour = {
   Id: string | number;
@@ -50,6 +51,19 @@ export default function ClientWrapper() {
   }, [router]);
 
   const moveToFinalConfirm = () => {
+    const chosenType = carInspectionDateType?.find((item: any) => String(item.Id) === String(selected));
+    const urgent = Boolean(chosenType?.MaxMinutes);
+    if (!selected || (!urgent && !selectedTime)) {
+      return;
+    }
+    const day = carInspectionDateTime?.find((item: any) => item.Id == defaultTab);
+    const hour = day?.Hours?.find((item: any) => String(item.Id) === String(selectedTime));
+    const scheduleLabel = urgent
+      ? (chosenType?.Name || "زودترین اعزام")
+      : `${day?.Title || ""} ${hour?.Display || ""}`.trim();
+    if (scheduleLabel) {
+      localStorage.setItem("inspectionScheduleLabel", scheduleLabel);
+    }
     setLoading(true);
     const params: any = {
       "isBack": false,
@@ -97,17 +111,6 @@ export default function ClientWrapper() {
 
   const handleTabChange = (tabId: string) => {
     const selectedDay = carInspectionDateTime.find((item: any) => item.Id == tabId);
-
-    if (!hasAvailableHours(selectedDay)) {
-      const dayWithHours = findFirstDayWithHours(carInspectionDateTime);
-      if (dayWithHours && dayWithHours.Id !== tabId) {
-        setDefaultTab(dayWithHours.Id);
-        const firstEnabled = getFirstEnabledHour(dayWithHours);
-        setSelectedTime(firstEnabled ? String(firstEnabled.Id) : "");
-        return;
-      }
-    }
-
     setDefaultTab(tabId);
     const firstEnabled = getFirstEnabledHour(selectedDay);
     setSelectedTime(firstEnabled ? String(firstEnabled.Id) : "");
@@ -117,7 +120,6 @@ export default function ClientWrapper() {
     instance.get(ApiHelper.get("GetCarInspectionDateType"))
       .then((res: any) => {
         setCarInspectionDateType(res?.CarInspectionDateTypes);
-        debugger
         if (res?.CarInspectionDateTypes?.length > 0) {
           setSelected(String(res?.CarInspectionDateTypes?.[0]?.Id));
         }
@@ -149,28 +151,6 @@ export default function ClientWrapper() {
     }
   }, [selected, hasMaxMinutes]);
 
-  useEffect(() => {
-    if (!carInspectionDateTime.length || !defaultTab) return;
-
-    const currentDay = carInspectionDateTime.find((item: any) => item.Id == defaultTab);
-    if (hasAvailableHours(currentDay)) return;
-
-    const dayWithHours = findFirstDayWithHours(carInspectionDateTime);
-    if (dayWithHours && dayWithHours.Id !== defaultTab) {
-      setDefaultTab(dayWithHours.Id);
-      const firstEnabled = getFirstEnabledHour(dayWithHours);
-      setSelectedTime(firstEnabled ? String(firstEnabled.Id) : "");
-    }
-  }, [carInspectionDateTime, defaultTab]);
-  
-  // برای دیباگ - می‌توانید این خط را بعداً حذف کنید
-  if (selected && selectedType) {
-    console.log('Selected Type:', selectedType);
-    console.log('MaxMinutes:', selectedType.MaxMinutes);
-    console.log('hasMaxMinutes:', hasMaxMinutes);
-    console.log('shouldShowTimeTabs:', shouldShowTimeTabs);
-  }
-
   return (
     <div className="bg-white font-IranSans lg:relative">
       <div className="px-4">
@@ -180,8 +160,8 @@ export default function ClientWrapper() {
                           <Image src="/step5.png" alt="step5.png" fill sizes="64px" quality={70} className="object-fill" />
                         </div>
             <div>
-              <h3 className="text-base text-black my-2 font-medium">مرحله پنجم: زمان کارشناسی</h3>
-              <h4 className="text-[#55565A] font-light text-sm"> بعدی: تایید نهایی</h4>
+              <h3 className="text-base text-black my-2 font-medium">۵. زمان کارشناسی</h3>
+              <h4 className="text-[#55565A] font-light text-sm">زودترین زمان آزاد از قبل انتخاب می‌شود</h4>
             </div>
           </div>
         </div>
@@ -202,6 +182,8 @@ export default function ClientWrapper() {
       </div>
 
       {shouldShowTimeTabs && (
+        <>
+        <p className="px-4 pt-2 text-sm text-[#3456bb]">میانگین اعزام حدود ۱ ساعت. ساعت‌های پر شده قابل انتخاب نیستند.</p>
         <Tabs value={defaultTab} onValueChange={handleTabChange} className="w-full mt-4 bg-white font-IranSans" dir="rtl">
           <div className="sticky top-0 z-20 border-b border-[#EAEAEA] bg-white px-1 pt-2 pb-0 shadow-[0_4px_12px_-8px_rgba(16,24,40,0.12)]">
             <TabsList className="h-auto w-full justify-between overflow-x-hidden rounded-none bg-transparent p-0">
@@ -228,11 +210,26 @@ export default function ClientWrapper() {
                     <CalendarRemove01Icon size={34} />
                   </div>
                   <p className="text-base font-semibold leading-7 text-[#101117]">
-                    متاسفانه زمان خالی برای رزرو وجود ندارد
+                    ظرفیت این روز تکمیل شد
                   </p>
                   <p className="mt-2 text-sm font-light leading-6 text-[#55565A]">
-                    لطفاً روز دیگری را انتخاب کنید.
+                    دو زمان جایگزین:
                   </p>
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    {carInspectionDateTime
+                      .filter((day: any) => day.Id !== defaultTab && hasAvailableHours(day))
+                      .slice(0, 2)
+                      .map((day: any) => (
+                        <button
+                          key={day.Id}
+                          type="button"
+                          onClick={() => handleTabChange(day.Id)}
+                          className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#9A3412]"
+                        >
+                          {day.Title}
+                        </button>
+                      ))}
+                  </div>
                 </div>
               </div>
             )}
@@ -253,14 +250,24 @@ export default function ClientWrapper() {
 
           </TabsContent>
         </Tabs>
+        </>
       )}
 
+      <div className="px-4">
+        <FunnelSupportLinks context="انتخاب زمان کارشناسی" prompt="اگر زمان مناسب نیست، هماهنگ می‌کنیم" />
+      </div>
+
       <FlowStepFooter className="justify-between lg:sticky lg:bg-white">
-        <Button  disabled={loading || (Number(selected) === 2 && selectedTime == "" ? true : false)} onClick={moveToFinalConfirm} type="submit" className="bg-[#416CEA] text-white rounded-3xl py-6 px-12">
-          {
-            loading ? "لطفا منتظر بمانید..." : "تایید و ادامه"
-          }
-        </Button>
+        <div>
+          <Button disabled={loading || !selected || Boolean(shouldShowTimeTabs && !selectedTime)} onClick={moveToFinalConfirm} type="submit" className="bg-[#416CEA] text-white rounded-3xl py-6 px-12">
+            {
+              loading ? "لطفا منتظر بمانید..." : "تایید و ادامه"
+            }
+          </Button>
+          {shouldShowTimeTabs && !selectedTime ? (
+            <p className="mt-2 text-xs font-medium text-[#B91C1C]">اول یک ساعت آزاد را انتخاب کنید</p>
+          ) : null}
+        </div>
         <StoredInspectionPriceDisplay />
       </FlowStepFooter>
     </div>

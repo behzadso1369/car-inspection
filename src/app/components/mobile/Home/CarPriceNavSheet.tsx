@@ -55,34 +55,39 @@ export function CarPriceSheet({ open, onOpenChange }: CarPriceSheetProps) {
           <p className="mt-0.5 text-xs font-medium text-[#55565A]">نوع قیمت‌گذاری را انتخاب کنید</p>
           <SheetDescription className="sr-only">انتخاب قیمت صفر یا کارکرده</SheetDescription>
         </SheetHeader>
-        <ul className="relative flex flex-col gap-3 px-4 py-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          {CAR_PRICE_LINKS.map((item) => {
-            const ItemIcon = item.Icon;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => onOpenChange(false)}
-                  className="group flex w-full items-center gap-3 rounded-2xl border border-white/90 bg-white/95 p-3 shadow-[0_4px_20px_0px_#3456bb14] backdrop-blur-sm transition-[transform,box-shadow] active:scale-[0.98] active:shadow-[0_2px_12px_0px_#3456bb20]"
-                >
-                  <ItemIcon
-                    className="shrink-0 transition-transform group-active:scale-95"
-                    size={28}
-                    color="#3456bb"
-                    strokeWidth={1.75}
-                  />
-                  <div className="min-w-0 flex-1 text-right">
-                    <p className="text-sm font-bold text-[#101117]">{item.label}</p>
-                    <p className="mt-0.5 text-xs text-[#55565A]">{item.description}</p>
-                  </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF2FF] text-[#3456bb] transition-colors group-active:bg-[#3456bb] group-active:text-white">
-                    <ArrowLeft01Icon size={18} color="currentColor" />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <nav
+          aria-label="قیمت خودرو"
+          className="relative px-4 py-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        >
+          <ul className="flex flex-col gap-3">
+            {CAR_PRICE_LINKS.map((item) => {
+              const ItemIcon = item.Icon;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => onOpenChange(false)}
+                    className="group flex w-full items-center gap-3 rounded-2xl border border-white/90 bg-white/95 p-3 shadow-[0_4px_20px_0px_#3456bb14] backdrop-blur-sm transition-[transform,box-shadow] active:scale-[0.98] active:shadow-[0_2px_12px_0px_#3456bb20]"
+                  >
+                    <ItemIcon
+                      className="shrink-0 transition-transform group-active:scale-95"
+                      size={28}
+                      color="#3456bb"
+                      strokeWidth={1.75}
+                    />
+                    <div className="min-w-0 flex-1 text-right">
+                      <p className="text-sm font-bold text-[#101117]">{item.label}</p>
+                      <p className="mt-0.5 text-xs text-[#55565A]">{item.description}</p>
+                    </div>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF2FF] text-[#3456bb] transition-colors group-active:bg-[#3456bb] group-active:text-white">
+                      <ArrowLeft01Icon size={18} color="currentColor" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </SheetContent>
     </Sheet>
   );

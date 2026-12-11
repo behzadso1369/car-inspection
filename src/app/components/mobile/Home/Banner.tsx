@@ -11,9 +11,17 @@ type BannerProps = {
 function sloganFromData(data?: BannerProps["data"]): string {
   if (data && typeof data === "object" && !Array.isArray(data) && "Slogan" in data) {
     const slogan = String((data as BannerData).Slogan ?? "").trim();
-    if (slogan) return slogan;
+    if (slogan) return clarifyDiscountSlogan(slogan);
   }
-  return "کارشناسی خودرو با 5 کلیک";
+  return "کارشناسی از حدود ۱٫۸ میلیون تومان";
+}
+
+function clarifyDiscountSlogan(slogan: string) {
+  const mentionsBareDiscount =
+    slogan.includes("تخفیف") &&
+    (slogan.includes("میلیون") || slogan.includes("1") || slogan.includes("۱"));
+  if (!mentionsBareDiscount) return slogan;
+  return "کارشناسی از حدود ۱٫۸ میلیون؛ تخفیف روی قیمت نهایی";
 }
 
 export default function Banner({ data, pin = true }: BannerProps = {}) {

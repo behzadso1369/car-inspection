@@ -16,10 +16,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { FlowStepFooter } from "@/components/flow/FlowStepFooter";
 import { StoredInspectionPriceDisplay } from "../components/DiscountPriceDisplay";
+import { FunnelSupportLinks } from "../components/FunnelUx";
 
 export default function ClientWrapper() {
   const [openModal, setOpenModal] = useState(false);
   const [sendSMS, setSendSMS] = useState(false);
+  const [smsError, setSmsError] = useState("");
   const [remainingSeconds, setRemainingSeconds] = useState<any>(null);
   const router = useRouter();
   
@@ -28,8 +30,11 @@ export default function ClientWrapper() {
   }, [router]);
 
   const formSchema = z.object({
-    name: z.string(),
-    phoneNumber: z.string(),
+    name: z.string().trim().min(2, "نام و نام خانوادگی را وارد کنید"),
+    phoneNumber: z
+      .string()
+      .trim()
+      .regex(/^09\d{9}$/, "شماره موبایل را با ۰۹ و ۱۱ رقم وارد کنید"),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -40,8 +45,14 @@ export default function ClientWrapper() {
     },
   });
 
+  useEffect(() => {
+    const phone = localStorage.getItem("phoneNumber");
+    if (phone) form.setValue("phoneNumber", phone);
+  }, [form]);
+
   const login = (value: any) => {
     setSendSMS(true);
+    setSmsError("");
     instance.post(ApiHelper.get("CheckPhoneNumber"), {
       phoneNumber: value
     }).then((res: any) => {
@@ -57,13 +68,16 @@ export default function ClientWrapper() {
         setSendSMS(false);
         router.push("/register");
       }
-    }).catch((res:any) => {
+    }).catch(() => {
       setSendSMS(false);
+      setSmsError("ارسال پیامک انجام نشد. شماره را بررسی کنید و دوباره بزنید.");
     });
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    setSmsError("");
     localStorage.setItem("phoneNumber",values.phoneNumber);
+    localStorage.setItem("inspectionContactName", values.name);
     instance.post(ApiHelper.get("UserRegister"), values)
       .then((res: any) => {
         
@@ -75,10 +89,9 @@ export default function ClientWrapper() {
         } else {
           setOpenModal(false);
         }
-      }).catch((err: any) => {
+      }).catch(() => {
         setOpenModal(false);
-        
-        console.log(err);
+        setSmsError("ارسال پیامک انجام نشد. شماره را بررسی کنید و دوباره بزنید.");
       });
   }
 
@@ -91,8 +104,8 @@ export default function ClientWrapper() {
               <Image src="/step3.png" alt="step3.png" fill sizes="64px" quality={70} className="object-fill" />
             </div>
             <div>
-              <h3 className="text-base text-black my-2 font-medium">مرحله سوم: اطلاعات کاربری</h3>
-              <h4 className="text-[#55565A] font-light text-sm"> بعدی: انتخاب محل کارشناسی</h4>
+              <h3 className="text-base text-black my-2 font-medium">۳. شماره برای هماهنگی</h3>
+              <h4 className="text-[#55565A] font-light text-sm">بعدی: محل کارشناسی. انتخاب پکیج ذخیره شده است.</h4>
             </div>
           </div>
         </div>
@@ -124,20 +137,35 @@ export default function ClientWrapper() {
                     <Input {...field} placeholder="09123456789" className="px-4 h-12 items-center !py-4 border border-[#DFDFDF] rounded-full text-[#55565A] placeholder:text-[#C5C9D3] text-base" />
                   </FormControl>
                   <FormDescription className="py-2 px-2">
-                    لطفا شماره را همراه با صفر وارد کنید
+                    فقط برای هماهنگی کارشناس؛ اسپم نمی‌کنیم. شماره را با صفر وارد کنید.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
+            />
+            <FunnelSupportLinks
+              context="هماهنگی قبل از پیامک تایید"
+              prompt="اگر پیامک نمی‌خواهید، همین حالا تماس بگیرید"
             />
             <FlowStepFooter className="justify-between">
               <Dialog open={openModal} onOpenChange={setOpenModal}>
                 <OtpMoldal openModal={openModal} setOpnModal={setOpenModal} remainingSeconds={remainingSeconds} />
               </Dialog>
               
-              <Button disabled={sendSMS} type="submit" className="bg-[#416CEA] text-white rounded-3xl py-6 px-12">
-                {!sendSMS ? "ارسال پیامک" : "...لطفا منتظر بمانید"} 
-              </Button>
+              <div className="min-w-0">
+                <Button disabled={sendSMS} type="submit" className="bg-[#416CEA] text-white rounded-3xl py-6 px-12">
+                  {sendSMS ? "در حال ارسال پیامک..." : "ارسال پیامک"}
+                </Button>
+                {smsError ? (
+                  <p className="mt-2 max-w-[16rem] text-xs leading-6 text-[#B91C1C]" role="alert">
+                    {smsError}
+                  </p>
+                ) : (
+                  <p className="mt-2 max-w-[16rem] text-[11px] leading-5 text-[#6B6C70]">
+                    بعد از زدن دکمه، وضعیت ارسال و تایمر کد را می‌بینید.
+                  </p>
+                )}
+              </div>
               <StoredInspectionPriceDisplay />
             </FlowStepFooter>
           </form>

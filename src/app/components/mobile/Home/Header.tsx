@@ -76,32 +76,34 @@ export function Header({ data, activePath }: HeaderProps) {
           </a>
         </div>
 
-        <ul className="site-top-nav flex text-base">
-          <li>
-            <a href="/" className={linkClass("/")} style={linkStyle("/")}>خانه</a>
-          </li>
-          <InspectionServicesDesktopNav
-            className={linkClass("/car-inspection")}
-            style={linkStyle("/car-inspection")}
-          />
-          <CarPriceDesktopNav
-            className={linkClass("/car-price")}
-            style={linkStyle("/car-price")}
-          />
-          <li>
-            <a href="/blog" className={linkClass("/blog")} style={linkStyle("/blog")}>بلاگ</a>
-          </li>
-          <li>
-            <a href="/contact-us" className={linkClass("/contact-us")} style={linkStyle("/contact-us")}>
-              ارتباط با ما
-            </a>
-          </li>
-          <li>
-            <a href="/about-us" className={linkClass("/about-us")} style={linkStyle("/about-us")}>
-              درباره ما
-            </a>
-          </li>
-        </ul>
+        <nav aria-label="منوی اصلی">
+          <ul className="site-top-nav flex text-base">
+            <li>
+              <a href="/" className={linkClass("/")} style={linkStyle("/")}>خانه</a>
+            </li>
+            <InspectionServicesDesktopNav
+              className={linkClass("/car-inspection")}
+              style={linkStyle("/car-inspection")}
+            />
+            <CarPriceDesktopNav
+              className={linkClass("/car-price")}
+              style={linkStyle("/car-price")}
+            />
+            <li>
+              <a href="/blog" className={linkClass("/blog")} style={linkStyle("/blog")}>بلاگ</a>
+            </li>
+            <li>
+              <a href="/contact-us" className={linkClass("/contact-us")} style={linkStyle("/contact-us")}>
+                ارتباط با ما
+              </a>
+            </li>
+            <li>
+              <a href="/about-us" className={linkClass("/about-us")} style={linkStyle("/about-us")}>
+                درباره ما
+              </a>
+            </li>
+          </ul>
+        </nav>
 
         <span className="text-[#101117] flex items-center font-IranSans">
           <a

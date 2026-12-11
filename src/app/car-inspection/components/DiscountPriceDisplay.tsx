@@ -28,27 +28,26 @@ export function DiscountPriceDisplay({
 
   if (variant === "card") {
     return (
-      <div className={`rounded-b-3xl bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FD] px-4 py-3 ${className}`}>
-        <div className="flex items-center justify-between gap-4" dir="rtl">
-          <span className="shrink-0 text-base font-medium text-[#101117]">{priceTitle}</span>
-          <div className="flex flex-col items-end gap-1.5">
-            {showDiscount && (
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-[#BDBDBD] line-through decoration-[#BDBDBD]">
-                  {fullPrice.toLocaleString("fa-IR")}
-                </span>
-                <span className="shrink-0 rounded-full bg-[#E53935] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(229,57,53,0.35)]">
-                  {formatDiscountBadge(discountAmount)}
-                </span>
-              </div>
-            )}
+      <div className={`rounded-b-3xl bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FD] px-4 py-2 ${className}`}>
+        <div dir="rtl">
+          <div className="flex items-end justify-between gap-3">
+            <span className="shrink-0 pb-0.5 text-sm font-medium text-[#101117]">قابل پرداخت</span>
             <div className="flex items-baseline gap-1.5">
               <span className="text-[22px] font-black leading-none text-[#101117]">
                 {discountedPrice.toLocaleString("fa-IR")}
               </span>
-              <span className="pb-0.5 text-sm font-bold text-[#101117]">تومان</span>
+              <span className="text-sm font-bold text-[#101117]">تومان</span>
             </div>
           </div>
+          {priceTitle ? (
+            <p className="mt-1 text-xs font-medium text-[#3456bb]">{priceTitle}</p>
+          ) : null}
+          {showDiscount ? (
+            <p className="mt-1 text-xs text-[#8A8A8A]">
+              <span className="line-through">{fullPrice.toLocaleString("fa-IR")}</span>
+              <span className="mr-2">قبل از {formatDiscountBadge(discountAmount)}</span>
+            </p>
+          ) : null}
         </div>
       </div>
     );
@@ -60,22 +59,18 @@ export function DiscountPriceDisplay({
         {label ? (
           <span className="text-sm font-medium text-[#101117]">{label}</span>
         ) : null}
-        {showDiscount && (
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#E53935] px-2 py-0.5 text-[10px] font-bold text-white">
-              {formatDiscountBadge(discountAmount)}
-            </span>
-            <span className="text-xs text-[#BDBDBD] line-through">
-              {fullPrice.toLocaleString("fa-IR")}
-            </span>
-          </div>
-        )}
         <div className="flex items-baseline gap-1">
           <span className="text-base font-black text-[#101117]">
             {discountedPrice.toLocaleString("fa-IR")}
           </span>
           <span className="text-xs font-medium text-[#55565A]">تومان</span>
         </div>
+        {showDiscount && (
+          <span className="text-[11px] text-[#8A8A8A]">
+            <span className="line-through">{fullPrice.toLocaleString("fa-IR")}</span>
+            <span className="mr-1">{formatDiscountBadge(discountAmount)}</span>
+          </span>
+        )}
       </div>
     );
   }
@@ -85,22 +80,18 @@ export function DiscountPriceDisplay({
       {label ? (
         <span className="text-sm font-medium text-[#101117]">{label}</span>
       ) : null}
-      {showDiscount && (
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[#E53935] px-2 py-0.5 text-[10px] font-bold text-white">
-            {formatDiscountBadge(discountAmount)}
-          </span>
-          <span className="text-xs text-[#BDBDBD] line-through">
-            {fullPrice.toLocaleString("fa-IR")}
-          </span>
-        </div>
-      )}
       <div className="flex items-baseline gap-1">
         <span className="text-lg font-black text-[#101117]">
           {discountedPrice.toLocaleString("fa-IR")}
         </span>
         <span className="text-xs font-medium text-[#55565A]">تومان</span>
       </div>
+      {showDiscount && (
+        <span className="text-[11px] text-[#8A8A8A]">
+          <span className="line-through">{fullPrice.toLocaleString("fa-IR")}</span>
+          <span className="mr-1">{formatDiscountBadge(discountAmount)}</span>
+        </span>
+      )}
     </div>
   );
 }

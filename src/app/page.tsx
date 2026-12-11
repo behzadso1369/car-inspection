@@ -8,6 +8,7 @@ import HomeHero from "./components/mobile/Home/HomeHero";
 import Introduction from "./components/mobile/Home/Introduction";
 import Services from "./components/mobile/Home/Services";
 import HomeFeatures from "./components/mobile/Home/HomeFeatures";
+import InstallmentPromoStrip from "./components/mobile/Home/InstallmentPromoStrip";
 import QualityBox from "./components/mobile/Home/QualityBox";
 import Statistics from "./components/mobile/Home/Statistics";
 import BlogShort from "./components/mobile/Home/BlogShort";
@@ -117,6 +118,7 @@ export default async function Home() {
       />
       <Introduction data={data?.WhyWe}/>
       <HomeFeatures />
+      <InstallmentPromoStrip />
       <Services />
       <QualityBox />
       <Statistics />

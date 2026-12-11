@@ -8,6 +8,13 @@ import { ArrowRight, X } from 'lucide-react';
 import instance from '@/helper/interceptor';
 import { ApiHelper } from '@/helper/api-request';
 
+const POPULAR_QUERIES = ["پژو", "پراید", "سمند"];
+const POPULAR_BRAND_HINTS = ["پژو", "سایپا", "ایران", "پراید", "سمند"];
+
+function isPopularBrand(name: string) {
+  return POPULAR_BRAND_HINTS.some((hint) => name.includes(hint));
+}
+
 export default function OpenSheet({inputValue,setInputValue,openModal,setOpenModal,moveToInspectionMethod,initialBrandId,initialBrandName}:any) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [brands,setBrands] = useState([]);
@@ -15,10 +22,12 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
   const [showGroup,setShowGroups] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [groupsLoading, setGroupsLoading] = useState(false);
+  const [searching, setSearching] = useState(false);
   const presetApplied = useRef(false);
+  const searchTimer = useRef<number | null>(null);
 
   const getAllData = useCallback((e:any) => {
-    setSearchTerm(e);
+    setSearching(Boolean(String(e || "").trim()));
                    instance.get(ApiHelper.get("GetAllData") + "?terms=" + e)
       .then((res: any) => {
 
@@ -30,9 +39,30 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
       })
       .catch((err: any) => {
         console.error("Error fetching data:", err);
+      })
+      .finally(() => {
+        setSearching(false);
       });
 
             }, []);
+
+  const onSearchChange = (value: string) => {
+    setSearchTerm(value);
+    if (!value.trim()) {
+      setShowGroups(false);
+      setCarGroups([]);
+    }
+    if (searchTimer.current) window.clearTimeout(searchTimer.current);
+    searchTimer.current = window.setTimeout(() => {
+      getAllData(value);
+    }, 220);
+  };
+
+  const runPopularSearch = (term: string) => {
+    setSearchTerm(term);
+    setShowGroups(false);
+    getAllData(term);
+  };
 
   const resetSheet = useCallback(() => {
     setShowGroups(false);
@@ -99,9 +129,11 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
   }, [openModal, initialBrandId, initialBrandName, brands]);
 
   const backToBrands = () => {
+    if (searchTimer.current) window.clearTimeout(searchTimer.current);
     setShowGroups(false);
     setSearchTerm("");
     setCarGroups([]);
+    getAllData("");
   };
 
   return (
@@ -109,7 +141,7 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
             <DialogHeader className="shrink-0 space-y-0 bg-white border-b border-[#EFEEF0] p-0 text-center">
               <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 py-3 min-h-14">
                 <div className="flex justify-start min-w-0">
-                  {showGroup && !searchTerm && (
+                  {(showGroup || Boolean(searchTerm.trim())) && (
                     <button
                       type="button"
                       onClick={backToBrands}
@@ -135,15 +167,35 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
             <div className="mb-2">
                                     <Label className="text-sm font-light text-[#101117] ">نام خودرو</Label>
                                     <Input  value={searchTerm} onChange={(e:any) => {
-                                      getAllData(e.target.value);
-                                      if (!e.target.value.trim()) {
-                                        setShowGroups(false);
-                                      }
-                                    }}              placeholder="جستجو" className="items-center !py-4 border border-[#DFDFDF] rounded-full text-[#55565A] placeholder:text-[#C5C9D3] text-base mt-2 mb-4"/>
+                                      onSearchChange(e.target.value);
+                                    }}              placeholder="جستجوی لحظه‌ای نام خودرو" className="items-center !py-4 border border-[#DFDFDF] rounded-full text-[#55565A] placeholder:text-[#C5C9D3] text-base mt-2 mb-4"/>
             </div>
+            {!searchTerm && !showGroup ? (
+              <div className="mb-4">
+                <p className="mb-2 text-xs font-bold text-[#6B6C70]">پرتکرارها</p>
+                <div className="flex flex-wrap gap-2">
+                  {POPULAR_QUERIES.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => runPopularSearch(term)}
+                      className="rounded-full bg-[#EEF2FD] px-3 py-1.5 text-sm font-bold text-[#1E3A8A]"
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {searching ? (
+              <p className="mb-3 text-xs text-[#6B6C70]">در حال جستجو...</p>
+            ) : null}
             {searchTerm ? (
               // Show both brands and carGroups when searching
               <div className='w-full'>
+                {!searching && brands.length === 0 && carGroups.length === 0 ? (
+                  <p className="py-6 text-center text-sm text-[#55565A]">چیزی با این نام پیدا نشد. نام را کوتاه‌تر بنویسید.</p>
+                ) : null}
                 {brands?.map((item:any) => (
                   <div key={`brand-${item.Id}`} className="flex w-full items-center my-4 border-b border-[#CFCFD0] py-2" onClick={() => {
                     setSearchTerm("");
@@ -170,17 +222,29 @@ export default function OpenSheet({inputValue,setInputValue,openModal,setOpenMod
                 ))}
               </div>
             ) : !showGroup ? (
-              // Default behavior: show brands first
+              // Default behavior: show brands first, popular names above the rest
               <div className='w-full'>
-                {brands?.map((item:any) => (
-                  <div key={item.id} className="flex w-full items-center my-4 border-b border-[#CFCFD0] py-2" onClick={(e:any) => {
-                    setShowGroups(true);
-                    getGroupById(item.Id);
-                  } }>
-                     <Image width={25} height={25} src={"https://api.carmacheck.com/" + item.ImagePath} alt={item.Name}/>
-                  <span className='mx-2'>{item.Name}</span>
-                  </div>
-                ))}
+                {[...brands].sort((a: any, b: any) => Number(isPopularBrand(String(b.Name || ""))) - Number(isPopularBrand(String(a.Name || "")))).map((item:any, index: number, list: any[]) => {
+                  const popular = isPopularBrand(String(item.Name || ""));
+                  const prevPopular = index > 0 && isPopularBrand(String(list[index - 1]?.Name || ""));
+                  return (
+                    <div key={item.Id ?? item.id}>
+                      {popular && index === 0 ? (
+                        <p className="mb-1 text-xs font-bold text-[#6B6C70]">برندهای پرتکرار</p>
+                      ) : null}
+                      {!popular && prevPopular ? (
+                        <p className="mb-1 mt-4 text-xs font-bold text-[#6B6C70]">همه برندها</p>
+                      ) : null}
+                      <div className="flex w-full items-center my-4 border-b border-[#CFCFD0] py-2" onClick={() => {
+                        setShowGroups(true);
+                        getGroupById(item.Id);
+                      } }>
+                         <Image width={25} height={25} src={"https://api.carmacheck.com/" + item.ImagePath} alt={item.Name}/>
+                      <span className='mx-2'>{item.Name}</span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               // Show carGroups when a brand is selected

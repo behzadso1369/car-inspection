@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BASE_URL, generateBreadcrumbSchema } from "@/lib/seo";
 import { jalaliFullDate, tehranIsoDate } from "@/lib/jalali-date";
 
-// تاریخ «امروز» در H1/تایتل؛ هر ساعت بازسازی می‌شود تا بعد از نیمه‌شب تهران عقب نماند.
+// تاریخ «امروز» فقط روی نشان سبز صفحه است؛ هر ساعت بازسازی می‌شود تا بعد از نیمه‌شب تهران عقب نماند.
 export const revalidate = 3600;
 
 const PAGE_URL = `${BASE_URL}/car-price`;
@@ -20,7 +20,9 @@ export default function CarPricePage() {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: "تخمین و محاسبه قیمت خودرو کارکرده",
+      name: "تخمین قیمت خودرو کارکرده؛ قیمت روز، رنگ و شاسی",
+      description:
+        "تخمین و محاسبه رایگان قیمت خودرو کارکرده با قیمت روز و وضعیت رنگ و شاسی؛ برای مدل‌هایی که صفرشان موجود است و مدل‌هایی که تولیدشان متوقف شده.",
       inLanguage: "fa-IR",
       dateModified: `${todayIso}T00:00:00+03:30`,
       isPartOf: { "@type": "WebSite", url: BASE_URL, name: "کارماچک" },
@@ -31,6 +33,8 @@ export default function CarPricePage() {
       "@type": "WebApplication",
       "@id": `${PAGE_URL}#app`,
       name: "ابزار تخمین قیمت خودرو کارکرده کارماچک",
+      description:
+        "محاسبه رایگان بازهٔ قیمت خودرو کارکرده با قیمت روز، برای مدل‌های موجود و توقف‌تولید، با وضعیت رنگ و شاسی.",
       url: PAGE_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
@@ -51,7 +55,7 @@ export default function CarPricePage() {
       <div className="relative mx-auto max-w-7xl px-3 pt-3 md:px-6 md:pt-6">
         <header className="mb-4 lg:mb-6">
           <h1 className="text-base font-black leading-7 text-gradient lg:text-3xl lg:leading-[2.75rem]">
-            تخمین و محاسبه قیمت خودرو کارکرده
+            تخمین قیمت خودرو کارکرده؛ قیمت روز، رنگ و شاسی
           </h1>
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#D6F0E0] bg-[#EFFAF3] px-3 py-1 text-xs font-bold leading-5 text-[#1F7A45] lg:text-sm">
             <span className="h-2 w-2 rounded-full bg-[#22A55B]" aria-hidden="true" />
@@ -59,7 +63,7 @@ export default function CarPricePage() {
             <time dateTime={todayIso}>{todayFa}</time>
           </p>
           <p className="mt-2 text-xs leading-5 text-[#6B6C70] lg:text-sm lg:leading-7">
-            قیمت‌گذاری رایگان و بدون ثبت‌نام: اول خودرو را جستجو کن، بعد مشخصات را مرحله‌به‌مرحله وارد کن.
+            رایگان و بدون ثبت‌نام. قیمت روز خودروهایی که صفرشان موجود است و خودروهایی که دیگر تولید نمی‌شوند؛ با وضعیت رنگ و شاسی.
           </p>
         </header>
 

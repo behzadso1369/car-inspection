@@ -6,12 +6,13 @@ import CarNewPriceSeoContent, {
 } from "@/components/car-new-price/CarNewPriceSeoContent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BASE_URL, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo";
-import { jalaliFullDate, tehranIsoDate } from "@/lib/jalali-date";
+import { jalaliDayMonth, jalaliFullDate, tehranIsoDate } from "@/lib/jalali-date";
 
 const PAGE_URL = `${BASE_URL}/car-new-price`;
 
 export default function CarNewPricePage() {
   const todayFa = jalaliFullDate();
+  const todayShort = jalaliDayMonth();
   const todayIso = tehranIsoDate();
 
   const schemas = [
@@ -20,14 +21,20 @@ export default function CarNewPricePage() {
       "@type": "WebPage",
       "@id": `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: "قیمت روز خودرو صفر",
+      name: "قیمت خودرو صفر؛ لیست قیمت ماشین صفر",
+      description: `قیمت خودرو صفر و لیست قیمت ماشین صفر امروز ${todayShort}. قیمت روز صفر کیلومتر داخلی، مونتاژی و وارداتی با تیپ و سال ساخت.`,
       inLanguage: "fa-IR",
       dateModified: `${todayIso}T00:00:00+03:30`,
       isPartOf: { "@type": "WebSite", url: BASE_URL, name: "کارماچک" },
+      about: [
+        { "@type": "Thing", name: "قیمت خودرو صفر" },
+        { "@type": "Thing", name: "قیمت روز خودرو" },
+        { "@type": "Thing", name: "خودرو صفر کیلومتر" },
+      ],
     },
     generateBreadcrumbSchema([
       { name: "کارماچک", path: "/" },
-      { name: "قیمت روز خودرو صفر", path: "/car-new-price" },
+      { name: "قیمت خودرو صفر", path: "/car-new-price" },
     ]),
     generateFAQSchema([...carNewPriceFaqs]),
   ];
@@ -45,11 +52,11 @@ export default function CarNewPricePage() {
               کارماچک
             </a>
             <span className="mx-1.5">/</span>
-            <span className="text-[#101117]">قیمت روز خودرو صفر</span>
+            <span className="text-[#101117]">قیمت خودرو صفر</span>
           </nav>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-xl font-black leading-8 text-gradient md:text-3xl md:leading-[2.75rem]">
-              قیمت روز خودرو صفر
+              قیمت خودرو صفر؛ لیست قیمت ماشین صفر
             </h1>
             <Link
               href="/car-price"
@@ -59,8 +66,9 @@ export default function CarNewPricePage() {
             </Link>
           </div>
           <p className="mt-2 hidden max-w-3xl text-xs leading-6 text-[#6B6C70] sm:block md:mt-3 md:text-sm md:leading-7">
-            قیمت خودروهای صفر و بازار را بر اساس داده‌های به‌روز ببینید. برای
-            هر مدل می‌توانید با یک کلیک همان خودرو را در فرآیند{" "}
+            قیمت روز ماشین صفر کیلومتر را با مدل، تیپ و سال ساخت ببینید و پیشنهاد
+            فروشنده را با قیمت بازار مقایسه کنید. برای هر مدل می‌توانید همان خودرو
+            را در فرآیند{" "}
             <a href="/car-inspection" className="font-semibold text-[#3456bb]">
               رزرو کارشناسی
             </a>{" "}

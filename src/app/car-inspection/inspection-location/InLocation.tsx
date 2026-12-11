@@ -242,25 +242,40 @@ export default function InLocation({
       {hasValidSelection && savedAddress ? (
         <SelectedAddressCard address={savedAddress} onEdit={editAddress} />
       ) : (
-        <>
+        <div className="min-h-[220px]">
+          <Label htmlFor="onsite-address-draft" className="text-sm text-[#55565A]">
+            اول آدرس را بنویسید
+          </Label>
+          <Input
+            id="onsite-address-draft"
+            value={form.Street}
+            onChange={(event) =>
+              setForm((prev) => ({ ...prev, Street: event.target.value, City: prev.City || "تهران" }))
+            }
+            className={`${ADDRESS_INPUT_CLASS} mb-3`}
+            placeholder="مثلاً تهرانپارس، خیابان ..."
+          />
+          <Button
+            type="button"
+            disabled={!form.Street.trim()}
+            onClick={() => setAddressFormOpen(true)}
+            className="mb-3 h-12 w-full rounded-2xl bg-[#416CEA] text-sm font-medium text-white shadow-[0_6px_20px_rgba(65,108,234,0.2)] disabled:opacity-50"
+          >
+            ادامه با همین آدرس
+          </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => setMapOpen(true)}
-            className="h-auto w-full justify-center gap-2.5 rounded-2xl border-[#416CEA]/30 bg-gradient-to-l from-[#416CEA]/8 to-[#3456bb]/5 px-4 py-4 text-sm font-medium text-[#416CEA] shadow-[0_4px_16px_rgba(65,108,234,0.08)] mb-4"
+            className="h-auto w-full justify-center gap-2.5 rounded-2xl border-[#416CEA]/30 bg-white px-4 py-3 text-sm font-medium text-[#416CEA]"
           >
             <MapsLocation01Icon size={22} />
-            <span>انتخاب آدرس روی نقشه</span>
+            <span>اصلاح روی نقشه یا موقعیت فعلی</span>
           </Button>
-
-          <Button
-            type="button"
-            onClick={() => setAddressFormOpen(true)}
-            className="h-12 w-full rounded-2xl bg-[#416CEA] text-sm font-medium text-white shadow-[0_6px_20px_rgba(65,108,234,0.2)]"
-          >
-            ثبت دستی آدرس محل کارشناسی
-          </Button>
-        </>
+          <p className="mt-3 text-xs leading-6 text-[#6B6C70]">
+            اگر این منطقه پوشش نداشته باشد، همان‌جا می‌گوییم و شماره تماس را نشان می‌دهیم.
+          </p>
+        </div>
       )}
 
       <Dialog open={addressFormOpen} onOpenChange={setAddressFormOpen}>

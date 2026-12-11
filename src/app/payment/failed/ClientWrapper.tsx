@@ -4,15 +4,19 @@ import { Button } from "@/components/ui/button";
 import { ApiHelper } from "@/helper/api-request";
 import instance from "@/helper/interceptor";
 import { formatToman, walletApi } from "@/lib/wallet";
-import { CancelCircleIcon } from "hugeicons-react";
+import {
+  Alert02Icon,
+  ArrowReloadHorizontalIcon,
+  CancelCircleIcon,
+  UserCircleIcon,
+  Wallet01Icon,
+} from "hugeicons-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function ClientWrapper() {
-  const [orderDetail, setOrderDetail] = useState<any>([]);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [discountCode, setDiscountCode] = useState<any>("");
   const [paymentStatus, setPaymentStatus] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
@@ -29,19 +33,23 @@ export default function ClientWrapper() {
     const vehicleKind = searchParams.get("vehicleKind") === "2" ? "2" : "1";
     const url = `${ApiHelper.get("Payment")}/${orderId}?vehicleKind=${vehicleKind}`;
 
-    instance.get(url).then((res: any) => {
-      setPaymentStatus(res);
-      setOrderDetail(res);
-      setDiscountCode(res?.discountCode || res?.trackingCode || "");
-      setLoading(false);
-    }).catch((error: any) => {
-      console.error("Error fetching payment status:", error);
-      setLoading(false);
-    });
+    instance
+      .get(url)
+      .then((res: any) => {
+        setPaymentStatus(res);
+        setLoading(false);
+      })
+      .catch((error: any) => {
+        console.error("Error fetching payment status:", error);
+        setLoading(false);
+      });
 
-    walletApi.getBalance().then((res) => {
-      if (res?.balance != null) setWalletBalance(res.balance);
-    }).catch(() => undefined);
+    walletApi
+      .getBalance()
+      .then((res) => {
+        if (res?.balance != null) setWalletBalance(res.balance);
+      })
+      .catch(() => undefined);
   };
 
   const retryPayment = () => {
@@ -63,66 +71,149 @@ export default function ClientWrapper() {
 
   if (loading) {
     return (
-      <div className="bg-white font-IranSans lg:px-4 lg:py-4 lg:max-w-xl lg:container lg:mx-auto lg:my-10 lg:pt-8">
-        <div className="px-4">
-          <div className="bg-white px-4 py-6 rounded-3xl mt-6">
-            <div className="flex flex-wrap items-center w-full justify-center">
-              <h3 className="w-full text-center my-4 text-base text-[#101117] font-bold">در حال بارگذاری...</h3>
-            </div>
-          </div>
+      <main
+        dir="rtl"
+        className="relative min-h-[70vh] overflow-hidden bg-[#F7F8FC] font-IranSans"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,#FEE2E2_0%,transparent_55%)]" />
+        <div className="relative mx-auto flex max-w-lg flex-col items-center px-4 pb-28 pt-16 text-center">
+          <div className="h-16 w-16 animate-pulse rounded-full bg-[#F1F3F8]" />
+          <div className="mt-6 h-6 w-48 animate-pulse rounded-full bg-[#E8ECF4]" />
+          <div className="mt-3 h-4 w-64 animate-pulse rounded-full bg-[#EEF1F7]" />
+          <p className="mt-8 text-sm font-medium text-[#6B6C70]">
+            در حال بارگذاری نتیجه پرداخت...
+          </p>
         </div>
-      </div>
+      </main>
     );
   }
 
+  const decodedMessage = failMessage
+    ? (() => {
+        try {
+          return decodeURIComponent(failMessage);
+        } catch {
+          return failMessage;
+        }
+      })()
+    : null;
+
   return (
-    <div className="bg-white font-IranSans lg:px-4  lg:max-w-xl lg:container lg:mx-auto ">
-      <div className="px-4">
-        <div className="bg-white px-4 py-6 rounded-3xl mt-6">
-          <div className="flex flex-wrap items-center w-full justify-center">
-            <div className="aspect-[1] relative w-16 h-auto ml-4">
-              <CancelCircleIcon size={80} color="red"/>
+    <main
+      dir="rtl"
+      className="relative min-h-[70vh] overflow-hidden bg-[#F7F8FC] font-IranSans"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-12%,#FECACA_0%,transparent_58%)]" />
+      <div className="pointer-events-none absolute -left-24 top-40 h-56 w-56 rounded-full bg-[#416CEA]/[0.06] blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 bottom-32 h-48 w-48 rounded-full bg-[#F87171]/[0.08] blur-3xl" />
+
+      <div className="relative mx-auto max-w-lg px-4 pb-36 pt-10 md:pt-14">
+        <section className="overflow-hidden rounded-[2rem] border border-white/80 bg-white/90 shadow-[0_18px_50px_rgba(16,17,23,0.08)] backdrop-blur-sm">
+          <div className="relative px-6 pb-8 pt-10 text-center md:px-8">
+            <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-gradient-to-b from-[#FEE2E2] to-[#FECACA] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-[0_8px_24px_rgba(220,38,38,0.18)]">
+                <CancelCircleIcon size={36} color="#DC2626" strokeWidth={1.8} />
+              </div>
             </div>
-            <h3 className="w-full text-center my-4 text-lg lg:text-3xl text-[#101117] font-bold">پرداخت ناموفق بود</h3>
-            {failMessage ? (
-              <p className="w-full text-center text-sm text-[#6B6C70] px-2">
-                {decodeURIComponent(failMessage)}
-              </p>
+
+            <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#FECACA] bg-[#FEF2F2] px-3 py-1 text-xs font-bold text-[#B91C1C]">
+              <Alert02Icon size={14} color="#B91C1C" />
+              پرداخت انجام نشد
+            </p>
+
+            <h1 className="mt-4 text-2xl font-black leading-10 text-[#101117] md:text-3xl md:leading-[2.75rem]">
+              پرداخت ناموفق بود
+            </h1>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-[#55565A] md:text-base md:leading-8">
+              مبلغ از حساب شما کسر نشده یا در حال برگشت است. می‌توانید دوباره
+              پرداخت کنید یا از پروفایل وضعیت سفارش را ببینید.
+            </p>
+
+            {decodedMessage ? (
+              <div className="mt-5 rounded-2xl border border-[#FECACA] bg-[#FFF7F7] px-4 py-3 text-sm leading-7 text-[#991B1B]">
+                {decodedMessage}
+              </div>
             ) : null}
           </div>
-        </div>
-      </div>
-      {paymentStatus && (
-        <div className="px-4 text-center">
-          <div className="my-4 ">
-            <div className="text-[#6B6C70] text-base lg:text-xl"> کد پیگیری سفارش:</div>
-            <div className="text-base lg:text-xl my-4 font-bold">{ paymentStatus?.trackId || "-"}</div>
-          </div>
-          {paymentStatus?.status && (
-            <div className="px-4 text-center my-4">
-              <div className="text-[#6B6C70] text-base lg:text-2xl"> مبلغ سفارش:</div>
-              <div className="text-base lg:text-2xl font-bold my-4">{paymentStatus?.amount?.toLocaleString()} تومان</div>
+
+          {(paymentStatus || walletBalance != null) && (
+            <div className="space-y-3 border-t border-[#EEF1F7] bg-[#FBFCFE] px-5 py-5 md:px-7">
+              {paymentStatus ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-[#E8ECF4] bg-white px-4 py-4 text-right">
+                    <p className="text-xs font-medium text-[#6B6C70]">
+                      کد پیگیری سفارش
+                    </p>
+                    <p className="mt-2 text-base font-black tracking-wide text-[#101117] direction-ltr">
+                      {paymentStatus?.trackId || "—"}
+                    </p>
+                  </div>
+
+                  {paymentStatus?.status ? (
+                    <div className="rounded-2xl border border-[#E8ECF4] bg-white px-4 py-4 text-right">
+                      <p className="text-xs font-medium text-[#6B6C70]">
+                        مبلغ سفارش
+                      </p>
+                      <p className="mt-2 text-base font-black text-[#101117]">
+                        {Number(paymentStatus?.amount || 0).toLocaleString(
+                          "fa-IR",
+                        )}{" "}
+                        تومان
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {walletBalance != null ? (
+                <div className="flex items-start gap-3 rounded-2xl border border-[#E8ECF4] bg-white px-4 py-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF2FD] text-[#3456bb]">
+                    <Wallet01Icon size={22} color="#3456bb" />
+                  </div>
+                  <div className="min-w-0 flex-1 text-right">
+                    <p className="text-xs font-medium text-[#6B6C70]">
+                      موجودی کیف‌پول
+                    </p>
+                    <p className="mt-1 text-base font-black text-[#101117]">
+                      {formatToman(walletBalance)}
+                    </p>
+                    <p className="mt-1 text-xs leading-6 text-[#55565A]">
+                      اگر از کیف‌پول کسر شده بود، مبلغ برگشت داده شده است.
+                    </p>
+                  </div>
+                </div>
+              ) : null}
             </div>
           )}
-          {walletBalance != null ? (
-            <div className="px-4 text-center my-4">
-              <div className="text-[#6B6C70] text-base lg:text-xl">موجودی کیف‌پول:</div>
-              <div className="text-base lg:text-xl my-4 font-bold">{formatToman(walletBalance)}</div>
-              <p className="text-xs text-[#55565A]">اگر از کیف‌پول کسر شده بود، مبلغ برگشت داده شده است.</p>
-            </div>
-          ) : null}
-        </div>
-      )}
+        </section>
 
-      <div className="px-4 w-full lg:my-4 lg:static lg:mt-8 fixed flex flex-col gap-3 justify-center bottom-0 bg-white py-5">
-        <Button onClick={retryPayment} type="button" className="bg-[#416CEA] text-white rounded-3xl py-6 px-12 w-full">
-          پرداخت مجدد
-        </Button>
-        <Button onClick={moveToGateway} type="button" variant="outline" className="rounded-3xl py-6 px-12 w-full">
-          پروفایل
-        </Button>
+        <div className="mt-5 rounded-2xl border border-[#E8ECF4] bg-white/80 px-4 py-3 text-center text-xs leading-6 text-[#6B6C70] backdrop-blur-sm">
+          اگر مبلغ از کارت کم شده و تا چند دقیقه برنگشت، با پشتیبانی کارماچک تماس
+          بگیرید.
+        </div>
       </div>
-    </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#E8ECF4] bg-white/95 px-4 py-4 backdrop-blur-md lg:static lg:mt-2 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
+        <div className="mx-auto flex w-full max-w-lg flex-col gap-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] lg:pb-0">
+          <Button
+            onClick={retryPayment}
+            type="button"
+            className="h-12 w-full rounded-2xl bg-[#416CEA] text-base font-bold text-white shadow-[0_10px_28px_rgba(65,108,234,0.28)] hover:bg-[#3456bb]"
+          >
+            <ArrowReloadHorizontalIcon size={20} className="ml-2" />
+            پرداخت مجدد
+          </Button>
+          <Button
+            onClick={moveToGateway}
+            type="button"
+            variant="outline"
+            className="h-12 w-full rounded-2xl border-[#D8DEEA] bg-white text-base font-bold text-[#101117] hover:bg-[#F7F8FC]"
+          >
+            <UserCircleIcon size={20} className="ml-2" />
+            رفتن به پروفایل
+          </Button>
+        </div>
+      </div>
+    </main>
   );
 }
-

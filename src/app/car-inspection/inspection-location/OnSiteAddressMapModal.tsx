@@ -14,6 +14,7 @@ import { KeyboardAwareSheetFooter } from "@/components/flow/KeyboardAwareSheetFo
 import { Button } from "@/components/ui/button";
 import { Cancel01Icon, Location01Icon } from "hugeicons-react";
 import { reverseGeocode, type GeocodedAddress } from "@/helper/reverse-geocode";
+import { COMPANY } from "@/lib/seo";
 
 /** میدان رسالت — مرکز پیش‌فرض و نقطه بازگشت هنگام خروج از محدوده سرویس */
 const RESALAT_SQUARE = { lat: 35.752854, lng: 51.508942 };
@@ -106,6 +107,7 @@ export default function OnSiteAddressMapModal({
   const [resolving, setResolving] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [outOfCoverage, setOutOfCoverage] = useState(false);
   const geocodeRequestRef = useRef(0);
   const isBackPressedRef = useRef(false);
   const lastGeocodedRef = useRef({ lat: initialLat, lng: initialLng });
@@ -134,7 +136,8 @@ export default function OnSiteAddressMapModal({
     const now = Date.now();
     if (now - lastOutOfServiceToastAtRef.current < 2500) return;
     lastOutOfServiceToastAtRef.current = now;
-    toast.error("محدوده مورد نظر خارج از سرویس دهی است", {
+    setOutOfCoverage(true);
+    toast.error("این منطقه فعلاً پوشش ندارد. برای هماهنگی تماس بگیرید: " + COMPANY.phoneDisplay, {
       duration: 5000,
       style: {
         fontSize: "17px",
@@ -187,6 +190,7 @@ export default function OnSiteAddressMapModal({
         return;
       }
 
+      setOutOfCoverage(false);
       setPosition({ lat, lng });
       setLocationError(null);
       setFlyTarget({ lat, lng, key: Date.now() });
@@ -212,6 +216,7 @@ export default function OnSiteAddressMapModal({
         return;
       }
 
+      setOutOfCoverage(false);
       setPosition({ lat, lng });
       setLocationError(null);
       const prev = lastGeocodedRef.current;
@@ -450,6 +455,14 @@ export default function OnSiteAddressMapModal({
       </div>
 
       <KeyboardAwareSheetFooter className="relative z-20 border-t border-[#E8ECF4] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-4px_24px_rgba(203,213,224,0.45)] lg:static lg:px-6">
+        {outOfCoverage ? (
+          <div className="mb-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-sm text-[#991B1B]">
+            این منطقه فعلاً پوشش ندارد.
+            <a className="mr-1 font-bold underline" href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>
+              تماس {COMPANY.phoneDisplay}
+            </a>
+          </div>
+        ) : null}
         {preview && (
           <div className="mb-3 rounded-xl bg-[#F8FAFF] border border-[#E8ECF4] px-3 py-2 text-sm">
             <p className="text-[#55565A] text-xs mb-1">آدرس انتخاب‌شده</p>

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaqPreviewSection } from "@/app/components/FaqPreviewSection";
 import { Footer } from "@/app/components/mobile/Home/Footer";
 import { NavigationBar } from "@/app/components/mobile/Home/NavigationBar";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,12 @@ import instance from "@/helper/interceptor";
 import { useOptimizedNavigation } from "@/hooks/useOptimizedNavigation";
 import type { FaqItem } from "@/lib/faq-data";
 import OpenSheet from "./CarGroupSheet";
+import {
+  FunnelSupportLinks,
+  FunnelTrustChips,
+  InspectionProofVideo,
+  trackFunnelEvent,
+} from "./components/FunnelUx";
 
 // Lazy load کامپوننت‌های سنگین
 const CarWayAnimation = dynamic(() => import("./CarWayAnimation"), {
@@ -73,6 +80,8 @@ export default function ClientWrapper({
     name: "",
     value: 0,
   });
+  const [carError, setCarError] = useState(false);
+  const [shakeField, setShakeField] = useState(false);
 
   // Prefetch کردن صفحه بعدی
   useEffect(() => {
@@ -80,8 +89,17 @@ export default function ClientWrapper({
   }, [router]);
 
   useEffect(() => {
+    const id = Number(localStorage.getItem("CarGroupId") || 0);
+    const name = localStorage.getItem("CarGroupName") || "";
+    if (id && name) {
+      setInputValue({ name, value: id });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!inputValue.value) return;
     localStorage.setItem("CarGroupId", String(inputValue.value));
-    localStorage.setItem("CarGroupName", String(inputValue.name));
+    localStorage.setItem("CarGroupName", inputValue.name);
   }, [inputValue]);
 
   useEffect(() => {
@@ -103,9 +121,13 @@ export default function ClientWrapper({
   const moveToInspectionMethod = (carGroupId?: number) => {
     const idToUse = carGroupId || inputValue.value;
     if (!idToUse) {
-      console.error("CarGroupId is required");
+      setCarError(true);
+      setShakeField(true);
+      window.setTimeout(() => setShakeField(false), 400);
+      trackFunnelEvent("landing_continue_without_car");
       return;
     }
+    setCarError(false);
 
     instance
       .post(ApiHelper.get("CreateOrder"), {
@@ -129,11 +151,12 @@ export default function ClientWrapper({
           <h1 className="text-black text-lg my-2 font-bold lg:text-xl">
             کارشناسی خودرو در محل تهران
           </h1>
+          <FunnelTrustChips className="mb-3" />
           <h2 className="text-black text-base my-2 font-medium">
             ثبت درخواست کارشناسی خودرو
           </h2>
           <p className="text-[#55565A] font-light text-sm leading-7 lg:text-base">
-            جهت شروع فرآیند کارشناسی، گروه خودرو را انتخاب کنید.
+            حدود ۲ دقیقه تا ثبت درخواست. اول نام خودرو را انتخاب کنید.
           </p>
           {/* <h1 className="text-black text-lg my-2 font-bold leading-8 lg:text-xl">
             کارشناسی خودرو در محل
@@ -162,10 +185,10 @@ export default function ClientWrapper({
 
             <div>
               <p className="text-base text-black my-2 font-medium">
-                مرحله اول: مشخصات اولیه خودرو
+                ۱. خودرو و پکیج
               </p>
               <p className="text-[#55565A] font-light text-sm">
-                بعدی: انتخاب روش کارشناسی
+                بعدش محل، زمان و پرداخت
               </p>
             </div>
           </div>
@@ -186,13 +209,27 @@ export default function ClientWrapper({
               نام خودرو
             </Label>
             <Input
-              onClick={() => setOpenModal(true)}
+              onClick={() => {
+                setOpenModal(true);
+                setCarError(false);
+              }}
               value={inputValue.name}
               readOnly
+              aria-invalid={carError}
               placeholder="نام خودرو را انتخاب کنید"
-              className="items-center !py-4 border w-full border-[#DFDFDF] rounded-full text-[#55565A] text-base h-11"
+              className={`items-center !py-4 border w-full rounded-full text-[#55565A] text-base h-11 ${
+                carError ? "border-[#DC2626] bg-[#FEF2F2]" : "border-[#DFDFDF]"
+              } ${shakeField ? "funnel-field-shake" : ""}`}
             />
+            {carError ? (
+              <p className="mt-2 text-sm font-medium text-[#B91C1C]" role="alert">
+                اول نام خودرو را انتخاب کنید
+              </p>
+            ) : null}
           </fieldset>
+          <p className="mt-3 text-sm leading-7 text-[#101117]">
+            هزینه کارشناسی از حدود ۱٫۸ میلیون تومان (بسته به مدل و پکیج)
+          </p>
 
           <Button
             onClick={() => moveToInspectionMethod()}
@@ -201,6 +238,23 @@ export default function ClientWrapper({
           >
             {isPending ? "در حال انتقال..." : "ادامه و انتخاب روش کارشناسی"}
           </Button>
+          <Link
+            href="/car-price"
+            onClick={() => trackFunnelEvent("landing_price_estimate_click")}
+            className="mt-3 block text-center text-sm font-medium text-[#416CEA]"
+          >
+            فقط می‌خواهم قیمت ماشین را بدانم · تخمین قیمت رایگان
+          </Link>
+          <FunnelSupportLinks
+            context="شروع رزرو کارشناسی"
+            prompt="اگر انتخاب خودرو سخت است، همین‌جا هماهنگ کنیم"
+          />
+        </div>
+        <div className="lg:hidden">
+          <InspectionProofVideo
+            title="ببینید کارشناسی چطور انجام می‌شود"
+            caption="ویدیوی کوتاه نمونه کار اینجاست؛ پخش دستی، بدون صدای خودکار."
+          />
         </div>
       </div>
 
@@ -257,6 +311,13 @@ export default function ClientWrapper({
             <span>رزرو آنلاین با هزینه شفاف</span>
           </p>
         </div>
+      </div>
+
+      <div className="mx-auto hidden w-full max-w-3xl px-8 py-10 lg:block">
+        <InspectionProofVideo
+          title="ببینید کارشناسی چطور انجام می‌شود"
+          caption="ویدیوی کوتاه نمونه کار اینجاست؛ پخش دستی، بدون صدای خودکار."
+        />
       </div>
 
       <div className="px-4 py-16 font-medium">
