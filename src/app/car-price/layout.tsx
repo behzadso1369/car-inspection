@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const PAGE_URL = `${process.env.NEXT_PUBLIC_SITE_URL || "https://carmacheck.com"}/car-price`;
 
-const TITLE = "تخمین قیمت خودرو کارکرده | قیمت روز، رنگ و شاسی | کارماچک";
+const TITLE = "تخمین قیمت خودرو کارکرده بر اساس قیمت روز بازار | کارماچک";
 const DESCRIPTION =
   "تخمین و محاسبه رایگان قیمت خودرو کارکرده با قیمت روز و وضعیت رنگ و شاسی؛ برای مدل‌هایی که صفرشان موجود است و مدل‌هایی که تولیدشان متوقف شده.";
 

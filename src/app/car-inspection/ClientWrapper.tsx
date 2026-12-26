@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import { FaqPreviewSection } from "@/app/components/FaqPreviewSection";
 import { Footer } from "@/app/components/mobile/Home/Footer";
 import { NavigationBar } from "@/app/components/mobile/Home/NavigationBar";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -17,13 +16,14 @@ import { ApiHelper } from "@/helper/api-request";
 import instance from "@/helper/interceptor";
 import { useOptimizedNavigation } from "@/hooks/useOptimizedNavigation";
 import type { FaqItem } from "@/lib/faq-data";
+import { COMPANY } from "@/lib/seo";
 import OpenSheet from "./CarGroupSheet";
 import {
-  FunnelSupportLinks,
-  FunnelTrustChips,
-  InspectionProofVideo,
+  // InspectionProofVideo,
   trackFunnelEvent,
 } from "./components/FunnelUx";
+
+const SUPPORT_TEL_HREF = `tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`;
 
 // Lazy load کامپوننت‌های سنگین
 const CarWayAnimation = dynamic(() => import("./CarWayAnimation"), {
@@ -100,6 +100,7 @@ export default function ClientWrapper({
     if (!inputValue.value) return;
     localStorage.setItem("CarGroupId", String(inputValue.value));
     localStorage.setItem("CarGroupName", inputValue.name);
+    setCarError(false);
   }, [inputValue]);
 
   useEffect(() => {
@@ -151,26 +152,12 @@ export default function ClientWrapper({
           <h1 className="text-black text-lg my-2 font-bold lg:text-xl">
             کارشناسی خودرو در محل تهران
           </h1>
-          <FunnelTrustChips className="mb-3" />
           <h2 className="text-black text-base my-2 font-medium">
             ثبت درخواست کارشناسی خودرو
           </h2>
           <p className="text-[#55565A] font-light text-sm leading-7 lg:text-base">
-            حدود ۲ دقیقه تا ثبت درخواست. اول نام خودرو را انتخاب کنید.
+            جهت شروع فرآیند کارشناسی، گروه خودرو را انتخاب کنید. (زمان حدودی ثبت سفارش 2 دقیقه)
           </p>
-          {/* <h1 className="text-black text-lg my-2 font-bold leading-8 lg:text-xl">
-            کارشناسی خودرو در محل
-          </h1> */}
-          {/* <p className="text-[#55565A] font-light text-sm leading-7 lg:text-base">
-            کارشناسی خودرو در محل تهران با اعزام کارشناس به تهران و شرق تهران؛ بررسی
-            فنی، رنگ و بدنه، شاسی و دیاگ. رزرو آنلاین، هزینه شفاف و گزارش کامل
-            کارشناسی.
-          </p>
-          <p className="mt-3 text-[#101117] text-sm leading-7 lg:text-base">
-            پیش از خرید یا فروش خودرو، کارشناس کارماچک را به آدرسی که خودرو در آن
-            قرار دارد اعزام کنید و بدون جابه‌جایی ماشین، وضعیت فنی، رنگ و بدنه،
-            شاسی، دیاگ و آپشن‌ها را با یک گزارش کامل بررسی کنید.
-          </p> */}
           <div className="flex items-center">
             <div className="aspect-[2] relative w-16 h-8 ml-4">
               <Image
@@ -185,10 +172,10 @@ export default function ClientWrapper({
 
             <div>
               <p className="text-base text-black my-2 font-medium">
-                ۱. خودرو و پکیج
+                مرحله اول: انتخاب خودرو
               </p>
               <p className="text-[#55565A] font-light text-sm">
-                بعدش محل، زمان و پرداخت
+                مرحله بعدی: انتخاب روش کارشناسی
               </p>
             </div>
           </div>
@@ -223,39 +210,35 @@ export default function ClientWrapper({
             />
             {carError ? (
               <p className="mt-2 text-sm font-medium text-[#B91C1C]" role="alert">
-                اول نام خودرو را انتخاب کنید
+                لطفا خودروی مورد نظر را انتخاب کنید
               </p>
             ) : null}
           </fieldset>
-          <p className="mt-3 text-sm leading-7 text-[#101117]">
-            هزینه کارشناسی از حدود ۱٫۸ میلیون تومان (بسته به مدل و پکیج)
-          </p>
 
           <Button
             onClick={() => moveToInspectionMethod()}
             disabled={isPending}
-            className="bg-[#416CEA] text-white w-full h-11 rounded-3xl mt-4 disabled:opacity-50"
+            className="mt-5 h-12 w-full rounded-full bg-[#416CEA] text-base font-bold text-white shadow-[0_10px_24px_rgba(65,108,234,0.35)] transition hover:bg-[#3459d4] hover:shadow-[0_12px_28px_rgba(65,108,234,0.42)] active:scale-[0.99] disabled:opacity-50"
           >
             {isPending ? "در حال انتقال..." : "ادامه و انتخاب روش کارشناسی"}
           </Button>
-          <Link
-            href="/car-price"
-            onClick={() => trackFunnelEvent("landing_price_estimate_click")}
-            className="mt-3 block text-center text-sm font-medium text-[#416CEA]"
+
+          <a
+            href={SUPPORT_TEL_HREF}
+            onClick={() =>
+              trackFunnelEvent("funnel_call_click", { context: "شروع رزرو کارشناسی" })
+            }
+            className="mt-3 flex h-12 w-full items-center justify-center rounded-full border-2 border-[#416CEA] bg-white px-4 text-center text-base font-bold text-[#416CEA] transition hover:bg-[#EEF2FD] active:scale-[0.99]"
           >
-            فقط می‌خواهم قیمت ماشین را بدانم · تخمین قیمت رایگان
-          </Link>
-          <FunnelSupportLinks
-            context="شروع رزرو کارشناسی"
-            prompt="اگر انتخاب خودرو سخت است، همین‌جا هماهنگ کنیم"
-          />
+            سفارش از طریق پشتیبانی
+          </a>
         </div>
-        <div className="lg:hidden">
+        {/* <div className="lg:hidden">
           <InspectionProofVideo
             title="ببینید کارشناسی چطور انجام می‌شود"
             caption="ویدیوی کوتاه نمونه کار اینجاست؛ پخش دستی، بدون صدای خودکار."
           />
-        </div>
+        </div> */}
       </div>
 
       <div className="w-full bg-[#416CEA] relative mt-28 lg:mt-0 py-6 lg:py-8">
@@ -279,6 +262,9 @@ export default function ClientWrapper({
           <p className="text-base leading-8">
             کارشناس ما به آدرس شما در تهران و شرق تهران اعزام می‌شود و بدون نیاز
             به جابه‌جایی خودرو، موارد زیر را بررسی می‌کند:
+          </p>
+          <p className="mt-3 mb-3 text-base leading-8">
+            هزینه کارشناسی از حدود ۱٫۸ میلیون تومان (بسته به مدل و پکیج)
           </p>
         </div>
         <div className="grid grid-cols-3 gap-3 w-full lg:w-1/2 px-4 lg:px-24 text-white">
@@ -313,12 +299,12 @@ export default function ClientWrapper({
         </div>
       </div>
 
-      <div className="mx-auto hidden w-full max-w-3xl px-8 py-10 lg:block">
+      {/* <div className="mx-auto hidden w-full max-w-3xl px-8 py-10 lg:block">
         <InspectionProofVideo
           title="ببینید کارشناسی چطور انجام می‌شود"
           caption="ویدیوی کوتاه نمونه کار اینجاست؛ پخش دستی، بدون صدای خودکار."
         />
-      </div>
+      </div> */}
 
       <div className="px-4 py-16 font-medium">
         <p className="font-bold w-full text-center text-lg">

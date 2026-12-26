@@ -15,7 +15,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { InspectionProofVideo } from "../components/FunnelUx";
+// import { InspectionProofVideo } from "../components/FunnelUx";
 
 function useIsDesktop(breakpoint = 1024) {
   const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
@@ -39,24 +39,24 @@ function CompareBody() {
         <p className="mt-1.5 text-sm leading-7 text-[#55565A]">
           بررسی کامل رنگ و بدنه و شاسی و سرستون و زیر ماشین
         </p>
-        <div className="mt-3">
+        {/* <div className="mt-3">
           <InspectionProofVideo
             title="کارشناسی اقتصادی روی ماشین"
             caption="پخش دستی، بدون صدای خودکار."
           />
-        </div>
+        </div> */}
       </section>
       <section>
         <h3 className="text-base font-bold text-[#101117]">استاندارد</h3>
         <p className="mt-1.5 text-sm leading-7 text-[#55565A]">
           بررسی کامل رنگ و بدنه و شاسی و سرستون و زیر ماشین، به‌علاوه تست فنی و دیاگ
         </p>
-        <div className="mt-3">
+        {/* <div className="mt-3">
           <InspectionProofVideo
             title="کارشناسی استاندارد روی ماشین"
             caption="پخش دستی، بدون صدای خودکار."
           />
-        </div>
+        </div> */}
       </section>
     </div>
   );

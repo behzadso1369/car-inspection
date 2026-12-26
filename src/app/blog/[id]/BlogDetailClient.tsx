@@ -31,6 +31,7 @@ export function BlogDetailClient({
   relatedPosts = [],
   readingTime,
 }: BlogDetailClientProps) {
+  const hasToc = tocItems.length > 0;
   const [categoryName, setCategoryName] = useState<string>("");
   const [categoryId, setCategoryId] = useState<number>(0);
 
@@ -106,20 +107,27 @@ export function BlogDetailClient({
             )}
           </div>
 
-          {ImagePath && (
-            <div className="relative w-full h-64 md:h-96 mb-6 rounded-lg overflow-hidden">
+          {ImagePath ? (
+            <div className="relative mb-6 h-64 w-full overflow-hidden rounded-lg md:h-96">
               <Image
                 src={`https://api.carmacheck.com/${ImagePath}`}
                 alt={Title || "تصویر مقاله"}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 800px"
+                priority
               />
             </div>
-          )}
+          ) : null}
+
+          {hasToc ? (
+            <div className="mb-6">
+              <TableOfContents items={tocItems} variant="accordion" />
+            </div>
+          ) : null}
 
           {Excerpt && (
-            <p className="text-lg text-[#55565A] mb-6 leading-relaxed">{Excerpt}</p>
+            <p className="mb-6 text-lg leading-relaxed text-[#55565A]">{Excerpt}</p>
           )}
 
           {processedContent && (
@@ -131,11 +139,6 @@ export function BlogDetailClient({
           )}
         </div>
 
-        {tocItems.length > 0 && (
-          <div className="lg:w-64 flex-shrink-0">
-            <TableOfContents items={tocItems} />
-          </div>
-        )}
       </div>
 
       {(publishedAt || readingTime || hasViews) && (

@@ -1,13 +1,19 @@
 "use client";
 
-import { Sparkles, X } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { RadioGroupItem } from "@/components/ui/radio-group";
 import { DiscountPriceDisplay } from "../components/DiscountPriceDisplay";
-import { FunnelTrustChips } from "../components/FunnelUx";
 import { getInspectionPrices } from "../lib/pricing";
 
-export { FESTIVAL_DISCOUNT, getInspectionPrices } from "../lib/pricing";
+export { getInspectionPrices } from "../lib/pricing";
+
+function fitPillTextClass(name: string) {
+  const length = name.trim().length;
+  if (length > 18) return "text-[11px] leading-4";
+  if (length > 14) return "text-xs leading-4";
+  return "text-[13px] leading-4";
+}
 
 function FeaturePill({
   name,
@@ -18,21 +24,14 @@ function FeaturePill({
 }) {
   return (
     <span
-      className={`flex items-center justify-center gap-1 rounded-full border px-1.5 py-1 text-[10px] leading-4 ${
+      className={`flex h-full w-full min-w-0 items-center justify-center rounded-full px-1.5 py-1.5 ${fitPillTextClass(name)} ${
         isIncluded
-          ? "border-[#DDE6FF] bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FD] font-bold text-[#101117] shadow-[0_2px_8px_rgba(65,108,234,0.06)]"
-          : "border-[#FECACA] bg-[#F9FAFB] font-normal text-[#9CA3AF]"
+          ? "border border-[#DDE6FF] bg-gradient-to-b from-[#F8FAFF] to-[#EEF2FD] font-bold text-[#101117] shadow-[0_2px_8px_rgba(65,108,234,0.06)]"
+          : "border border-dashed border-[#D1D5DB] bg-[#F3F4F6] font-normal text-[#9CA3AF] opacity-55 line-through decoration-[#9CA3AF]/70"
       }`}
+      aria-disabled={!isIncluded}
     >
-      {isIncluded ? null : (
-        <span
-          className="flex size-[18px] shrink-0 items-center justify-center rounded-full border border-[#FECACA] bg-[#FEF2F2] ring-2 ring-white"
-          aria-hidden
-        >
-          <X className="size-2.5 text-[#F87171]" strokeWidth={3} />
-        </span>
-      )}
-      <span className="text-center">{name}</span>
+      <span className="whitespace-nowrap text-center">{name}</span>
     </span>
   );
 }
@@ -77,21 +76,36 @@ export default function InspectionMethodCard({
       feature.Id != null ? `id:${feature.Id}` : `name:${feature.Name}`,
     ),
   );
-  const sortedFeatures = [...allFeatures].sort((first: any, second: any) => {
-    const firstKey =
-      first.Id != null ? `id:${first.Id}` : `name:${first.Name}`;
-    const secondKey =
-      second.Id != null ? `id:${second.Id}` : `name:${second.Name}`;
+  // تست فنی و تست دیاگ همیشه ته لیست (استاندارد پررنگ، اقتصادی کم‌رنگ)
+  const normalizeFeatureName = (name: string) =>
+    name.replace(/\s+/g, " ").trim();
+
+  const isTechnicalTest = (feature: any) =>
+    normalizeFeatureName(String(feature.Name || "")).includes("تست فنی");
+  const isDiagTest = (feature: any) =>
+    normalizeFeatureName(String(feature.Name || "")).includes("دیاگ");
+  const isTrailing = (feature: any) =>
+    isTechnicalTest(feature) || isDiagTest(feature);
+
+  const baseFeatures = allFeatures.filter((feature: any) => !isTrailing(feature));
+  const trailingFeatures = [
+    allFeatures.find((feature: any) => isTechnicalTest(feature)),
+    allFeatures.find((feature: any) => isDiagTest(feature)),
+  ].filter(Boolean) as any[];
+  const bonusChips = ["قیمت گذاری دقیق", "گزارش کامل", "پرداخت قسطی"];
+  const renderFeaturePill = (item: any) => {
+    const featureKey =
+      item.Id != null ? `id:${item.Id}` : `name:${item.Name}`;
 
     return (
-      Number(includedFeatureKeys.has(secondKey)) -
-      Number(includedFeatureKeys.has(firstKey))
+      <div key={featureKey} className="pointer-events-none min-w-0 w-full">
+        <FeaturePill
+          name={item.Name}
+          isIncluded={includedFeatureKeys.has(featureKey)}
+        />
+      </div>
     );
-  });
-  const packageName = String(data.InspectionTypeName || "");
-  const valueLine = packageName.includes("اقتصاد")
-    ? "بررسی سبک‌تر؛ وقتی بودجه محدود است"
-    : "فنی + دیاگ اضافه؛ مناسب خرید مطمئن";
+  };
 
   return (
     <div className={`relative overflow-visible ${isFirst ? "mt-6" : "mt-1.5"}`}>
@@ -119,30 +133,17 @@ export default function InspectionMethodCard({
               </span>
             ) : null}
           </div>
-          <p className="mb-2 text-[11px] font-medium leading-5 text-[#3456bb]">{valueLine}</p>
-
-          <div className="grid grid-cols-3 gap-1.5">
-            {sortedFeatures.map((item: any) => {
-              const featureKey =
-                item.Id != null ? `id:${item.Id}` : `name:${item.Name}`;
-
-              return (
-                <div key={featureKey} className="pointer-events-none">
-                  <FeaturePill
-                    name={item.Name}
-                    isIncluded={includedFeatureKeys.has(featureKey)}
-                  />
-                </div>
-              );
-            })}
+          <div className="mt-6 mb-2 grid grid-cols-3 gap-x-1.5 gap-y-3.5">
+            {baseFeatures.map(renderFeaturePill)}
+            {bonusChips.map((chip) => (
+              <div key={chip} className="pointer-events-none min-w-0 w-full">
+                <FeaturePill name={chip} isIncluded />
+              </div>
+            ))}
+            {trailingFeatures.map(renderFeaturePill)}
           </div>
         </div>
 
-        <FunnelTrustChips
-          compact
-          className="px-3 pt-2"
-          chips={["قیمت گذاری بسیار دقیق خودرو", "گزارش کامل", "پرداخت قسطی با دیجی پی"]}
-        />
         <DiscountPriceDisplay
           {...getInspectionPrices(data)}
           variant="card"

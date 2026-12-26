@@ -19,12 +19,21 @@ import {
   packageFieldsFromItem,
 } from "@/lib/motorcycle-order-move";
 import { DiscountPriceDisplay } from "../components/DiscountPriceDisplay";
-import { getInspectionPrices, persistInspectionPrices } from "../lib/pricing";
+import {
+  getInspectionPrices,
+  persistDefaultDiscountAmount,
+  persistInspectionPrices,
+  resolveDiscountAmount,
+  type DefaultDiscount,
+} from "../lib/pricing";
 import { FlowStepFooter } from "@/components/flow/FlowStepFooter";
 import InspectionMethodCard from "./inspection-method-card";
 
 interface ClientWrapperProps {
-  initialData: { MotorcycleInspectionPage?: unknown[] };
+  initialData: {
+    MotorcycleInspectionPage?: unknown[];
+    DefaultDiscount?: DefaultDiscount | null;
+  };
 }
 
 export default function ClientWrapper({ initialData }: ClientWrapperProps) {
@@ -63,6 +72,7 @@ export default function ClientWrapper({ initialData }: ClientWrapperProps) {
         `${ApiHelper.get("GetMotorcycleInspectionData")}?MotorcycleGroupId=${motorcycleGroupId}`
       )
       .then((res: any) => {
+        persistDefaultDiscountAmount(resolveDiscountAmount(res));
         const page = res?.MotorcycleInspectionPage ?? [];
         setInspectionPackages(page);
         if (page.length > 0) {
@@ -84,6 +94,7 @@ export default function ClientWrapper({ initialData }: ClientWrapperProps) {
     ) {
       fetchMotorcycleInspectionData();
     } else {
+      persistDefaultDiscountAmount(resolveDiscountAmount(initialData));
       const page = initialData.MotorcycleInspectionPage as any[];
       setInspectionPackages(page);
       setSelected(String(page[0]?.Id));

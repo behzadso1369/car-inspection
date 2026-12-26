@@ -1,0 +1,691 @@
+[
+  {
+    "status": "اولویت بررسی",
+    "name": "دنا پلاس اتوماتیک پایه",
+    "slug": "Dena plus 1700cc Automatic",
+    "sample_count": 7,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳، ۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "EF7 توربو آپشنال",
+    "note": "اپشنال، آپشنال و عنوان چندتیپی را حذف کن",
+    "evidence": [
+      "https://divar.ir/v/AaUjBFu5",
+      "https://divar.ir/v/ga9993AX",
+      "https://divar.ir/v/wad8jOy9",
+      "https://divar.ir/v/waTI9vLR",
+      "https://divar.ir/v/ga0vjZiQ",
+      "https://divar.ir/v/wanA5C3u",
+      "https://divar.ir/v/gaMn71je"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "فونیکس تیگو ۸ پرومکس اکسلنت",
+    "slug": "Fownix Tiggo 8 Promax",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "IE و هیبرید",
+    "note": "IE، آی ای، ای ای، پلاگین و نیوفیس جدا شوند",
+    "evidence": [
+      "https://divar.ir/v/wapgRbA1"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "دنا پلاس ۵ دنده ساده EF7",
+    "slug": "Dena plus EF7 MT",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳، ۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "EF7P شش دنده",
+    "note": "توربو و ۶ دنده حذف شوند",
+    "evidence": [
+      "https://divar.ir/v/war833B8",
+      "https://divar.ir/v/warEn862"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "تارا V1 دنده‌ای",
+    "slug": "Tara Manual",
+    "sample_count": 3,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "V1 پلاس",
+    "note": "پلاس و ۶ دنده حذف شوند",
+    "evidence": [
+      "https://divar.ir/v/warEvsCg",
+      "https://divar.ir/v/warEshLm",
+      "https://divar.ir/v/war4b2C-"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "رانا پلاس TU5",
+    "slug": "Runna Plus-normal",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "TU5P",
+    "note": "موتور پلاس جدا شود",
+    "evidence": [
+      "https://divar.ir/v/war4-1vV",
+      "https://divar.ir/v/gaGXxFK7"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "پژو ۲۰۷ دنده‌ای TU5 سقف فلزی",
+    "slug": "Peugeot 207i manual TU5",
+    "sample_count": 3,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "TU5P و TU3",
+    "note": "سقف و موتور کنترل شوند",
+    "evidence": [
+      "https://divar.ir/v/gaFjg1KZ",
+      "https://divar.ir/v/gaI9YtAX",
+      "https://divar.ir/v/gaaeprtu"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "کوییک GX تیپ H",
+    "slug": "Quick GXH",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳",
+    "bama_related": "GX L",
+    "note": "تیپ H نیاز به احراز دارد",
+    "evidence": [
+      "https://divar.ir/v/warcMEY7"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "فونیکس تیگو ۷ پرو اکسلنت",
+    "slug": "Fownix Tiggo 7 pro-normal",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳",
+    "bama_related": "پریمیوم و پرو مکس",
+    "note": "چری تیگو ۷ اکسلنت در فلو مدل دیگری است",
+    "evidence": [
+      "https://divar.ir/v/waiIXHrW"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "فونیکس آریزو ۶ پرو",
+    "slug": "Fownix Arrizo 6 pro",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۴ - ۲۰۲۵",
+    "bama_related": "GT",
+    "note": "پرومکس و GT حذف شوند",
+    "evidence": [
+      "https://divar.ir/v/wapQlXPJ",
+      "https://divar.ir/v/gaMH7X6B"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "فونیکس FX اکسلنت",
+    "slug": "Fownix Fx Excellent",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۱ - ۲۰۲۲، ۱۴۰۴ - ۲۰۲۵",
+    "bama_related": "پریمیوم و EV",
+    "note": "نوع موتور بررسی شود",
+    "evidence": [
+      "https://divar.ir/v/waCApTeO",
+      "https://divar.ir/v/wanE92E2"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "فیدلیتی پرستیژ ۵ نفره",
+    "slug": "Fidelity FIDELITY PRESTIGE",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۵",
+    "bama_related": "پرستیژ ۷ نفره",
+    "note": "تعداد صندلی در عنوان تأیید شده",
+    "evidence": [
+      "https://divar.ir/v/ga7y-fOI"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "هایما S7 پلاس ۱.۸",
+    "slug": "Haima S7 Plus",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳",
+    "bama_related": "پرو ۱.۵",
+    "note": "حجم موتور جدا شود",
+    "evidence": [
+      "https://divar.ir/v/waiwHb9L",
+      "https://divar.ir/v/wae4YgR8"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ام وی ام X33 کراس دنده‌ای",
+    "slug": "MVM X33 X33",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "کراس اتوماتیک",
+    "note": "شناسه غیرمنتظره ولی در مشخصات دیوار ثبت شده",
+    "evidence": [
+      "https://divar.ir/v/wars80B8"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ام وی ام X33S نیوفیس",
+    "slug": "MVM X33S New Face",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۰ - ۲۰۲۱",
+    "bama_related": "کراس اتوماتیک",
+    "note": "مدل قدیمی",
+    "evidence": [
+      "https://divar.ir/v/walk3cSz"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ام وی ام X33S اسپرت",
+    "slug": "MVM X33S sport",
+    "sample_count": 1,
+    "years_seen": "۱۳۹۹ - ۲۰۲۰",
+    "bama_related": "کراس اتوماتیک",
+    "note": "مدل قدیمی",
+    "evidence": [
+      "https://divar.ir/v/gaQ7P1ky"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "آریزو ۵ برقی",
+    "slug": "MVM Arrizo 5ev",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳، ۱۴۰۴ - ۲۰۲۵",
+    "bama_related": "۵ توربو اسپرت",
+    "note": "برقی",
+    "evidence": [
+      "https://divar.ir/v/waiI6V96",
+      "https://divar.ir/v/wafU-0AF"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ونوسیا استار",
+    "slug": "Venucia Star",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۳",
+    "bama_related": "—",
+    "note": "در فلو فقط D60 پلاس است",
+    "evidence": [
+      "https://divar.ir/v/waXY8R4s"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ونوسیا V-Online DD-i",
+    "slug": "Venucia V-Online DD-i",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۵",
+    "bama_related": "—",
+    "note": "نسخه پلاگین هیبرید",
+    "evidence": [
+      "https://divar.ir/v/wapAC_Bx"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "زوتی DL5",
+    "slug": "Zotye DL5",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "—",
+    "note": "با آریو یکسان نیست",
+    "evidence": [
+      "https://divar.ir/v/gae-_dZ8"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "ام جی RX5",
+    "slug": "MG RX5",
+    "sample_count": 3,
+    "years_seen": "۲۰۱۸، ۲۰۲۵، ۲۰۲۶",
+    "bama_related": "رووی eRX5",
+    "note": "نوع سوخت و پلاک بررسی شود",
+    "evidence": [
+      "https://divar.ir/v/waok9Gir",
+      "https://divar.ir/v/wamMTewR",
+      "https://divar.ir/v/wakUhd4N"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "پژو پارس XU7P سفارشی ELX",
+    "slug": "Peugeot Pars XU7P-ELX",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳",
+    "bama_related": "—",
+    "note": "فلو فقط XU7P معمولی را صریحاً دارد",
+    "evidence": [
+      "https://divar.ir/v/wahIR-en",
+      "https://divar.ir/v/waWkl4mP"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "پژو ۲۰۰۸",
+    "slug": "Peugeot 2008",
+    "sample_count": 2,
+    "years_seen": "۱۳۹۷ - ۲۰۱۸، ۱۳۹۸ - ۲۰۱۹",
+    "bama_related": "—",
+    "note": "ادعای صفر مدل قدیمی بررسی شود",
+    "evidence": [
+      "https://divar.ir/v/waow-DWK",
+      "https://divar.ir/v/wah8gqDW"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "کوییک اتوماتیک R پلاس",
+    "slug": "Quick Automatic P Plus",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳",
+    "bama_related": "—",
+    "note": "شناسه فلو Full-plus است",
+    "evidence": [
+      "https://divar.ir/v/wap8nLp-",
+      "https://divar.ir/v/wapUSHob"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "کوییک دنده‌ای ساده",
+    "slug": "Quick manual basic",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۲ - ۲۰۲۳، ۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "S و GX",
+    "note": "بررسی تیپ پایه",
+    "evidence": [
+      "https://divar.ir/v/waqoTdjD",
+      "https://divar.ir/v/wap80mv_"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "بایک بیجینگ X55",
+    "slug": "BAIC Beijing X55",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "X7 و U5 پلاس",
+    "note": "با X55 مدیران خودرو متفاوت است",
+    "evidence": [
+      "https://divar.ir/v/waOAHKS7"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "راین R3",
+    "slug": "Rayen R3",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۱ - ۲۰۲۲",
+    "bama_related": "—",
+    "note": "نیازمند نمونه بیشتر",
+    "evidence": [
+      "https://divar.ir/v/waGoJjOG"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "هیوندای i20 مونتاژ آپشنال",
+    "slug": "Hyundai i20-ir optional",
+    "sample_count": 1,
+    "years_seen": "۱۳۹۷ - ۲۰۱۸",
+    "bama_related": "—",
+    "note": "مدل قدیمی",
+    "evidence": [
+      "https://divar.ir/v/wacEzilQ"
+    ]
+  },
+  {
+    "status": "اولویت بررسی",
+    "name": "تویوتا لوین ۱۲۰۰ توربو",
+    "slug": "Toyota Levin-Turbo 1200CC",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۴",
+    "bama_related": "لوین هیبرید",
+    "note": "با کرولا ۱۲۰۰ ترکیب نشود",
+    "evidence": [
+      "https://divar.ir/v/wan8HPpV"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "دنا پلاس ۵ دنده توربو",
+    "slug": "Dena plus turbo",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "EF7P شش دنده",
+    "note": "نمونه فروش اقساطی است",
+    "evidence": [
+      "https://divar.ir/v/gaZrO69S"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "دنا پلاس ۶ دنده معمولی",
+    "slug": "Dena plus 6 Speed Manual",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "EF7P شش دنده",
+    "note": "تفاوت موتور باید احراز شود",
+    "evidence": [
+      "https://divar.ir/v/gaPm-8B2"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "دنا معمولی تیپ ۱",
+    "slug": "Dena basic 1700cc",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "فقط پلاس",
+    "note": "عنوان‌های نمونه به ۶ دنده اشاره دارند",
+    "evidence": [
+      "https://divar.ir/v/waqEjsHp",
+      "https://divar.ir/v/waqgCdwU"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "تارا V2 اتوماتیک",
+    "slug": "Tara Automatic",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۴ - ۲۰۲۵",
+    "bama_related": "V4 و V4 توربو",
+    "note": "هر دو عنوان نمونه با تیپ در تضادند",
+    "evidence": [
+      "https://divar.ir/v/Aa8E16M5",
+      "https://divar.ir/v/wZNeO82c"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "رانا پلاس پانوراما TU5P",
+    "slug": "Runna Plus P",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "TU5P بدون ذکر سقف",
+    "note": "ممکن است زیر عنوان عمومی باشد",
+    "evidence": [
+      "https://divar.ir/v/wagYixTw"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "پژو ۲۰۷ اتوماتیک TU5 سقف فلزی",
+    "slug": "Peugeot 207i automatic TU5",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "TU5P",
+    "note": "آگهی چندتیپی",
+    "evidence": [
+      "https://divar.ir/v/waXcpht7"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "پژو ۲۰۷ دنده‌ای پانوراما TU5",
+    "slug": "Peugeot 207i Manual P",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "پانوراما TU5P",
+    "note": "سال و موتور تأیید شوند",
+    "evidence": [
+      "https://divar.ir/v/galv5N9n"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "پژو ۲۰۷ اتوماتیک پانوراما TU5",
+    "slug": "Peugeot 207i Automatic P TU5-normal",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "پانوراما TU5P",
+    "note": "موتور در عنوان مشخص نیست",
+    "evidence": [
+      "https://divar.ir/v/wahAQx4_"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "کوییک دنده‌ای G",
+    "slug": "Quick manual G",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "S و GX L",
+    "note": "با GX اشتباه نشود",
+    "evidence": [
+      "https://divar.ir/v/wapcFGd-",
+      "https://divar.ir/v/wanA5TLV"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "کوییک RS",
+    "slug": "Quick RS",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "SR",
+    "note": "احتمال کاربرد دو نام برای یک تیپ را بررسی کن",
+    "evidence": [
+      "https://divar.ir/v/wasEwPjd",
+      "https://divar.ir/v/waWYGW1W"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "چری آریزو ۶ اکسلنت",
+    "slug": "Chery Arrizo 6 excellent",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "فونیکس GT",
+    "note": "آگهی GT و سفارش خلیج قابل اتکا نیستند",
+    "evidence": [
+      "https://divar.ir/v/wai4HjB1",
+      "https://divar.ir/v/wah8ACvk"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "فیدلیتی پرایم ۷ نفره",
+    "slug": "Fidelity Prime 7seater",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۴ - ۲۰۲۵، ۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "الیت و پرستیژ",
+    "note": "هر دو نمونه عنوان الیت دارند",
+    "evidence": [
+      "https://divar.ir/v/gaW5iGvh",
+      "https://divar.ir/v/gaBfvN2q"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "ریسپکت پرایم تیپ ۱",
+    "slug": "Respect Prime",
+    "sample_count": 2,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "تیپ ۲ و نیوفیس",
+    "note": "نمونه تیپ ۲ هم با این شناسه آمده",
+    "evidence": [
+      "https://divar.ir/v/ga0XDiT-",
+      "https://divar.ir/v/ga5FHxHt"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "ام وی ام X22 اتومات اسپرت اکسلنت",
+    "slug": "MVM X22 automatic-sport-excellent",
+    "sample_count": 1,
+    "years_seen": "۱۳۹۹ - ۲۰۲۰",
+    "bama_related": "پرو دنده‌ای",
+    "note": "عنوان عمومی است",
+    "evidence": [
+      "https://divar.ir/v/waLotqRw"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "آریو دنده‌ای ۱۵۰۰",
+    "slug": "Ario manual-1500cc",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "—",
+    "note": "در فلو ۱۶۰۰ است. عنوان فروش عمده است",
+    "evidence": [
+      "https://divar.ir/v/waoUON2W"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "جک J5 دنده‌ای ۱۵۰۰",
+    "slug": "JAC J5 manual-1500cc",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "J4",
+    "note": "سال آگهی مشکوک است",
+    "evidence": [
+      "https://divar.ir/v/wabwoDzh"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "کوییک GXR تیپ H",
+    "slug": "Quick GXR H",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "GXR L",
+    "note": "عنوان عمومی است",
+    "evidence": [
+      "https://divar.ir/v/waqYPgBT"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "هیوندای النترا مونتاژ",
+    "slug": "Hyundai Elantra-ir",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۴ - ۲۰۲۵",
+    "bama_related": "۱.۵ وارداتی",
+    "note": "عنوان چندمدلی",
+    "evidence": [
+      "https://divar.ir/v/wamobO_r"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "فوتون تونلند بنزینی دو دیفرانسیل",
+    "slug": "Foton Pickup Tunland Petrol doubledifferential",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۵ - ۲۰۲۶",
+    "bama_related": "G7",
+    "note": "احتمال G7 وجود دارد",
+    "evidence": [
+      "https://divar.ir/v/gaQxueDJ"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "بورگوارد BX7 التیمیت",
+    "slug": "Borgward BX7 Ultimate",
+    "sample_count": 1,
+    "years_seen": "۲۰۱۸",
+    "bama_related": "—",
+    "note": "قدیمی و نیازمند تأیید کارکرد",
+    "evidence": [
+      "https://divar.ir/v/waOUPf-R"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "لیفان ۵۲۰ معمولی",
+    "slug": "Lifan 520-normal",
+    "sample_count": 1,
+    "years_seen": "۱۳۸۸ - ۲۰۰۹",
+    "bama_related": "—",
+    "note": "صفر بودن بسیار نامطمئن",
+    "evidence": [
+      "https://divar.ir/v/wapQYfuq"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "گرند ویتارا مونتاژ ۲۴۰۰ اتومات",
+    "slug": "Suzuki Grand-Vitara-ir automatic-2400cc",
+    "sample_count": 1,
+    "years_seen": "۱۳۹۷ - ۲۰۱۸",
+    "bama_related": "هیبرید",
+    "note": "کارکرد و نسخه بررسی شود",
+    "evidence": [
+      "https://divar.ir/v/waRQg4S0"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "ون هیوندای H1",
+    "slug": "Hyundai Van H1",
+    "sample_count": 1,
+    "years_seen": "۲۰۱۶",
+    "bama_related": "—",
+    "note": "ون، خارج از سواری معمول",
+    "evidence": [
+      "https://divar.ir/v/waXU_pi_"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "چانگان CS35 مونتاژ قدیم",
+    "slug": "Changan CS35-ir",
+    "sample_count": 1,
+    "years_seen": "۱۴۰۳ - ۲۰۲۴",
+    "bama_related": "CS35 پلاس",
+    "note": "عنوان صراحتاً پلاس است",
+    "evidence": [
+      "https://divar.ir/v/war46e8l"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "هایما S7 توربو ۱۸۰۰",
+    "slug": "Haima S7 automatic-turbo-1800cc",
+    "sample_count": 1,
+    "years_seen": "۱۳۹۷ - ۲۰۱۸",
+    "bama_related": "پرو ۱.۵",
+    "note": "پلاس را جدا کن",
+    "evidence": [
+      "https://divar.ir/v/wag0P1Et"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "چانگان ایدو بنزینی",
+    "slug": "Changan EADO-normal",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۴",
+    "bama_related": "EV460",
+    "note": "عنوان برقی است",
+    "evidence": [
+      "https://divar.ir/v/warQ5nS4"
+    ]
+  },
+  {
+    "status": "نیازمند احراز",
+    "name": "داچیا ساندرو استپ‌وی ۱ لیتری",
+    "slug": "Dacia Sandero Stepway 1.0L",
+    "sample_count": 1,
+    "years_seen": "۲۰۲۶",
+    "bama_related": "داستر هیبرید",
+    "note": "پلاک و مبدا بررسی شود",
+    "evidence": [
+      "https://divar.ir/v/waqAnmSH"
+    ]
+  }
+]

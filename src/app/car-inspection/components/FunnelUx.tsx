@@ -24,6 +24,17 @@ export function trackFunnelEvent(
   }
 }
 
+function fitChipTextClass(label: string, compact: boolean) {
+  const length = label.trim().length;
+  if (compact) {
+    if (length > 18) return "text-[9px] leading-3.5";
+    if (length > 14) return "text-[10px] leading-4";
+    return "text-[11px] leading-4";
+  }
+  if (length > 18) return "text-[11px] leading-4";
+  return "text-xs leading-4";
+}
+
 export function FunnelTrustChips({
   className = "",
   chips = ["+۵۷۰۰ کارشناسی", "گزارش کامل", "ضمانت کارماچک"],
@@ -34,15 +45,21 @@ export function FunnelTrustChips({
   compact?: boolean;
 }) {
   return (
-    <ul className={`flex gap-1 ${compact ? "flex-nowrap" : "flex-wrap gap-1.5"} ${className}`}>
+    <ul
+      className={`${
+        compact
+          ? "grid grid-cols-3 gap-1"
+          : "flex flex-wrap gap-1.5"
+      } ${className}`}
+    >
       {chips.map((chip) => (
         <li
           key={chip}
-          className={`rounded-full bg-[#EEF2FD] font-bold text-[#1E3A8A] ${
-            compact ? "whitespace-nowrap px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
-          }`}
+          className={`min-w-0 rounded-full bg-[#EEF2FD] text-center font-bold text-[#101117] ${
+            compact ? "px-1.5 py-1" : "px-2.5 py-1"
+          } ${fitChipTextClass(chip, compact)}`}
         >
-          {chip}
+          <span className="block whitespace-nowrap">{chip}</span>
         </li>
       ))}
     </ul>

@@ -6,7 +6,7 @@ import { RadioGroupItem } from "@/components/ui/radio-group";
 import { DiscountPriceDisplay } from "../components/DiscountPriceDisplay";
 import { getInspectionPrices } from "../lib/pricing";
 
-export { FESTIVAL_DISCOUNT, getInspectionPrices } from "../lib/pricing";
+export { getInspectionPrices } from "../lib/pricing";
 
 function FeatureStatusIcon({ isIncluded }: { isIncluded: boolean }) {
   return (

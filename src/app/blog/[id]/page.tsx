@@ -13,6 +13,7 @@ import {
 import { processBlogContent } from "@/lib/blog-content";
 import { getReadingTime } from "@/lib/reading-time";
 import { BlogDetailClient } from "./BlogDetailClient";
+import { BlogTocSeo } from "@/components/blog/BlogTocSeo";
 import {
   normalizeRelatedPosts,
   relatedPostSlug,
@@ -253,6 +254,7 @@ export default async function BlogDetailPage({ params }: Props) {
           ...(relatedListSchema ? [relatedListSchema] : []),
         ]}
       />
+      <BlogTocSeo items={toc} />
       <BlogDetailClient
         id={blogData.__resolvedId}
         blogData={blogData}

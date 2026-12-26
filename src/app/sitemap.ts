@@ -9,25 +9,25 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://carmacheck.com';
  * بعد از آپدیت واقعی متن/ساختار صفحه، همین تاریخ را به‌روز کن.
  */
 const PAGE_LASTMOD: Record<string, string> = {
-  '/': '2026-08-10',
+  '/': '2026-12-11',
   '/about-us': '2026-08-08',
   '/services': '2026-07-11',
   '/contact-us': '2026-07-27',
   '/blog': '2026-07-05',
   '/faq': '2026-07-31',
   '/regulations': '2026-08-05',
-  '/car-inspection': '2026-08-08',
-  '/motorcycle-inspection': '2026-10-14',
-  '/car-inspection-tehran': '2026-09-18',
-  '/car-inspection-dealers': '2026-10-14',
-  '/car-inspection-installment': '2026-11-14',
-  '/motorcycle-inspection-installment': '2026-11-14',
-  '/car-price': '2026-10-27',
-  '/car-new-price': '2026-10-27',
+  '/car-inspection': '2026-12-12',
+  '/motorcycle-inspection': '2026-12-11',
+  '/car-inspection-tehran': '2026-09-22',
+  '/car-inspection-dealers': '2026-10-20',
+  '/car-inspection-installment': '2026-12-11',
+  '/motorcycle-inspection-installment': '2026-12-11',
+  '/car-price': '2026-12-12',
+  '/car-new-price': '2026-12-11',
 };
 
 const CARS_LASTMOD = '2026-10-14';
-const LOCAL_LASTMOD = '2026-08-10';
+const LOCAL_LASTMOD = '2026-09-22';
 
 function parseDate(value: unknown): Date | undefined {
   if (value == null || value === '') return undefined;
@@ -74,6 +74,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     urlEntry('/faq', parseDate(PAGE_LASTMOD['/faq']), 'monthly', 0.6),
     urlEntry('/regulations', parseDate(PAGE_LASTMOD['/regulations']), 'monthly', 0.5),
     urlEntry('/car-inspection', parseDate(PAGE_LASTMOD['/car-inspection']), 'weekly', 0.9),
+    urlEntry(
+      '/motorcycle-inspection',
+      parseDate(PAGE_LASTMOD['/motorcycle-inspection']),
+      'weekly',
+      0.9,
+    ),
     urlEntry(
       '/car-inspection-dealers',
       parseDate(PAGE_LASTMOD['/car-inspection-dealers']),

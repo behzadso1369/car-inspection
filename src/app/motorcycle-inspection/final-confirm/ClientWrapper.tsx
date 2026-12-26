@@ -30,7 +30,7 @@ import {
 } from "@/components/flow/FlowStepFooter";
 import { WalletCheckoutBlock } from "./WalletCheckoutBlock";
 import { WalletIcon } from "@/components/WalletIcon";
-import { FESTIVAL_DISCOUNT } from "@/app/motorcycle-inspection/lib/pricing";
+import { readStoredDefaultDiscountAmount } from "@/app/motorcycle-inspection/lib/pricing";
 
 function formatAmountFa(amount: number | null | undefined) {
   return Number(amount ?? 0).toLocaleString("fa-IR");
@@ -91,10 +91,12 @@ export default function ClientWrapper() {
   const [walletBalanceHint, setWalletBalanceHint] = useState<number | null>(
     null,
   );
+  const [defaultDiscountAmount, setDefaultDiscountAmount] = useState(0);
 
   useEffect(() => {
     router.prefetch("/payment/success?vehicleKind=2");
     setCheckoutContext(readMotorcycleCheckoutContext());
+    setDefaultDiscountAmount(readStoredDefaultDiscountAmount());
   }, [router]);
 
   const getUserOrderDetails = () => {
@@ -245,10 +247,10 @@ export default function ClientWrapper() {
     ? applyInstallmentSurcharge(detailsPayableBase, installmentQuote)
     : detailsPayableBase;
   const displayedDiscount = isDigipayCheckout
-    ? Math.max(carmacheckDiscount, FESTIVAL_DISCOUNT)
+    ? Math.max(carmacheckDiscount, defaultDiscountAmount)
     : carmacheckDiscount;
   const displayedTotalPrice = isDigipayCheckout
-    ? detailsPayable + FESTIVAL_DISCOUNT
+    ? detailsPayable + defaultDiscountAmount
     : Number(orderDetail?.totalPrice ?? 0);
 
   const footerAmount = isDigipayCheckout ? detailsPayable : onlinePayable;

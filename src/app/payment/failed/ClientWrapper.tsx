@@ -55,10 +55,10 @@ export default function ClientWrapper() {
   const retryPayment = () => {
     const vehicleKind = searchParams.get("vehicleKind");
     if (vehicleKind === "2") {
-      router.push("/motorcycle-inspection/payment");
+      router.push("/motorcycle-inspection");
       return;
     }
-    router.push("/car-inspection/payment");
+    router.push("/car-inspection");
   };
 
   const moveToGateway = () => {
@@ -201,7 +201,7 @@ export default function ClientWrapper() {
             className="h-12 w-full rounded-2xl bg-[#416CEA] text-base font-bold text-white shadow-[0_10px_28px_rgba(65,108,234,0.28)] hover:bg-[#3456bb]"
           >
             <ArrowReloadHorizontalIcon size={20} className="ml-2" />
-            پرداخت مجدد
+            کارشناسی مجدد
           </Button>
           <Button
             onClick={moveToGateway}

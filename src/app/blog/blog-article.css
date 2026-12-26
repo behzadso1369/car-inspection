@@ -48,8 +48,10 @@
 .blog-article-content .key-takeaways { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin: 1.2em 0; }
 .blog-article-content .key-takeaways h2 { border: 0; padding: 0; font-size: 1.15rem; margin: 0 0 0.3em; }
 
-.blog-article-content .table-of-contents { background: #fafbfc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin: 1.4em 0; }
-.blog-article-content .table-of-contents ol { margin: 0.3em 0; padding-inline-start: 1.4em; }
+/* فهرست در UI جدا (بعد از تصویر شاخص) رندر می‌شود */
+.blog-article-content .table-of-contents {
+  display: none !important;
+}
 
 .blog-article-content aside { border-radius: 12px; padding: 12px 16px; margin: 1.2em 0; }
 .blog-article-content .tip-box { background: var(--tipbg); border: 1px solid #cfe6e0; }

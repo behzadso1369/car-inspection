@@ -120,9 +120,10 @@ export default function ClientWrapper() {
 
       <div className="flex items-center px-4">
         <Image src="/sample-car.png" width={74} height={74} alt="کارشناسی خودرو" />
-        <div className="mx-4 flex min-w-0 flex-1 items-center justify-between gap-3">
-          <span className="text-base font-medium text-[#101117]">خودرو سواری</span>
-          <span className="truncate text-lg font-bold text-[#416CEA]">{carName}</span>
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <span className="shrink-0 text-lg font-bold text-[#101117]">خودرو</span>
+          <span className="h-px min-w-4 flex-1 border-t border-dashed border-[#D1D5DB]" aria-hidden />
+          <span className="max-w-[55%] truncate text-lg font-bold text-[#416CEA]">{carName}</span>
         </div>
       </div>
 
